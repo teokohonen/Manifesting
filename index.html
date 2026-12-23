@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Stellar ✦</title>
+<!-- iPhone "Add to Home Screen" — launches full-screen like a native app -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stellar">
+<meta name="theme-color" content="#171428">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Stellar — human narration · real cinematic photography · made with love ♥ -->
+<style>
+:root{
+  --bg:#171428; --bg2:#221d3d;
+  --ink:#f3f0fb; --ink-dim:#aaa3c6; --ink-faint:#7b749c;
+  --neb1:#8f7fe8; --neb2:#d79ad8; --neb3:#9fd6e8;
+  --card:rgba(255,255,255,.055); --card-br:rgba(255,255,255,.10);
+  --accent:#cdbbf0; --like:#f2a6cf; --rose:#f2b8d0;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#0d0b16;font-family:var(--sans);color:var(--ink);display:flex;justify-content:center;overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#frame{position:relative;width:100%;max-width:430px;height:100dvh;background:linear-gradient(170deg,#181430 0%,#221d3d 48%,#2d2350 100%);overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:500px){#frame{height:min(900px,96dvh);margin:auto 0;border-radius:40px;border:1px solid rgba(255,255,255,.06);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 90px rgba(143,127,232,.18)}}
+#stars{position:absolute;inset:0;pointer-events:none;z-index:0}
+/* living nebula backdrop */
+.nebula{position:absolute;inset:-25%;z-index:0;filter:blur(74px);opacity:.42;pointer-events:none}
+.nebula i{position:absolute;border-radius:50%;width:62%;aspect-ratio:1}
+.nebula i:nth-child(1){background:radial-gradient(circle,rgba(143,127,232,.5),transparent 70%);top:-12%;left:-16%;animation:neb1 32s ease-in-out infinite alternate}
+.nebula i:nth-child(2){background:radial-gradient(circle,rgba(215,154,216,.36),transparent 70%);bottom:-8%;right:-20%;animation:neb2 40s ease-in-out infinite alternate}
+.nebula i:nth-child(3){background:radial-gradient(circle,rgba(159,214,232,.3),transparent 70%);top:38%;left:26%;animation:neb3 48s ease-in-out infinite alternate}
+@keyframes neb1{to{transform:translate(14%,20%) scale(1.25)}}
+@keyframes neb2{to{transform:translate(-16%,-12%) scale(1.15)}}
+@keyframes neb3{to{transform:translate(12%,-18%) scale(.85)}}
+.screen{position:absolute;inset:0;bottom:calc(86px + env(safe-area-inset-bottom));overflow-y:auto;padding:28px 22px 34px;display:none;z-index:2;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.screen.active{animation:fadeUp .5s cubic-bezier(.22,.9,.3,1)}
+h1.wordmark{font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;letter-spacing:.3px;background:linear-gradient(90deg,#fff 20%,var(--accent) 45%,#fff 70%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;width:max-content}
+@keyframes shine{to{background-position:220% center}}
+.hero-h{font-family:var(--serif);font-size:36px;font-weight:300;line-height:1.12;letter-spacing:-.4px;margin:10px 0 20px}
+.hero-h em{font-style:italic;background:linear-gradient(90deg,var(--neb1),var(--rose),var(--neb2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hello{font-size:12px;color:var(--rose);letter-spacing:1.2px;margin-top:2px;font-style:italic}
+.fheart{position:absolute;z-index:70;pointer-events:none;opacity:.95;transition:transform 1.1s ease-out,opacity 1.1s ease-out;text-shadow:0 0 8px rgba(255,158,199,.8)}
+.sub{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+/* prompt bar */
+.promptbar{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--card-br);border-radius:26px;padding:6px 6px 6px 18px;backdrop-filter:blur(8px)}
+.promptbar input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:15px;font-family:var(--sans)}
+.promptbar input::placeholder{color:var(--ink-faint)}
+.sendbtn{width:40px;height:40px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--neb1),var(--neb2));color:#fff;font-size:17px;cursor:pointer;flex-shrink:0;transition:transform .15s}
+.sendbtn:active{transform:scale(.9)}
+/* chips */
+.chiprow{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+#themeRow{flex-wrap:wrap;overflow:visible;row-gap:9px}
+#storyTabs{flex-wrap:wrap;overflow:visible;row-gap:8px}
+.chiprow::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:8px 15px;border-radius:22px;border:1px solid var(--card-br);background:var(--card);color:var(--ink-dim);font-size:13px;cursor:pointer;transition:all .25s;user-select:none;backdrop-filter:blur(8px)}
+.chip.on{background:linear-gradient(135deg,rgba(123,92,255,.35),rgba(224,92,255,.35));border-color:var(--accent);color:var(--ink)}
+.chip.ghost{border-style:dashed;background:none}
+/* section head */
+.sechead{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 12px}
+.sechead h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px}
+.sechead button{background:none;border:1px solid var(--card-br);border-radius:16px;color:var(--ink-dim);font-size:12px;padding:5px 12px;cursor:pointer}
+/* story cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scard{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--card-br);cursor:pointer;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .35s cubic-bezier(.22,.9,.3,1),box-shadow .35s;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.scard:active{transform:scale(.97)}
+@media(hover:hover){.scard:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 22px rgba(201,167,255,.18)}}
+.scard.fresh{border-color:rgba(201,167,255,.55);box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 20px rgba(201,167,255,.28)}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.grid .scard{animation:cardIn .55s cubic-bezier(.22,.9,.3,1) both}
+.grid .scard:nth-child(2){animation-delay:.05s}.grid .scard:nth-child(3){animation-delay:.1s}.grid .scard:nth-child(4){animation-delay:.15s}.grid .scard:nth-child(5){animation-delay:.2s}.grid .scard:nth-child(6){animation-delay:.25s}.grid .scard:nth-child(n+7){animation-delay:.3s}
+.chip:active{transform:scale(.95)}
+.scard .cover{position:absolute;inset:0}
+.scard .cover::after{content:'✦';position:absolute;top:14px;right:14px;color:rgba(255,255,255,.7);font-size:14px;text-shadow:0 0 8px #fff}
+.scard .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(5,5,15,.85))}
+.scard .meta{position:relative;padding:12px}
+.scard .tag{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+.scard h3{font-family:var(--serif);font-size:15px;font-weight:400;line-height:1.25;margin-top:4px}
+.scard .likebtn{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.35);border:none;border-radius:50%;width:30px;height:30px;color:#fff;cursor:pointer;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center}
+.scard .likebtn.on{color:var(--like)}
+.newbadge{position:absolute;top:12px;right:36px;background:linear-gradient(135deg,var(--neb1),var(--neb2));font-size:9px;letter-spacing:1px;padding:3px 8px;border-radius:10px;animation:pulseGlow 2.4s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 4px rgba(224,92,255,.4)}50%{box-shadow:0 0 14px rgba(224,92,255,.9)}}
+.promptbar{transition:border-color .25s,box-shadow .25s}
+.promptbar:focus-within{border-color:var(--accent);box-shadow:0 0 18px rgba(201,167,255,.28)}
+/* countdown */
+.countwrap{text-align:center;margin:28px 0 10px}
+.countwrap .lbl{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-faint)}
+.count{font-family:var(--serif);font-size:44px;letter-spacing:3px;background:linear-gradient(90deg,var(--neb3),var(--accent),var(--neb2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+/* bottom nav */
+#nav{position:absolute;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:62px;border-radius:32px;background:rgba(28,24,52,.72);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 12px 36px rgba(0,0,0,.42);display:flex;z-index:10}
+#nav button{flex:1;background:none;border:none;color:var(--ink-faint);font-size:19px;cursor:pointer;transition:color .2s,transform .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#nav button .lb{font-size:8.5px;letter-spacing:1.4px;text-transform:uppercase;font-family:var(--sans);font-weight:500}
+#nav button .ic{display:flex;align-items:center;justify-content:center;height:23px}
+#nav button.on{color:var(--ink);transform:translateY(-2px)}
+#nav button.on .ic{filter:drop-shadow(0 0 7px var(--accent))}
+/* story view segments (5 scenes) */
+.segbar{display:flex;gap:5px;padding:14px 18px 0;position:relative;z-index:3}
+.segbar .seg{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.segbar .seg i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#fff,var(--accent));border-radius:2px}
+.count{animation:countGlow 3.5s ease-in-out infinite}
+@keyframes countGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(201,167,255,.25))}50%{filter:drop-shadow(0 0 14px rgba(201,167,255,.6))}}
+#bigplay{box-shadow:0 0 26px rgba(201,167,255,.45)}
+/* affirmations */
+.deck{position:relative;margin-top:26px;height:430px}
+.acard{position:absolute;inset:0;border-radius:28px;background:linear-gradient(160deg,#241d44,#2e2352 60%,#342a5c);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px;text-align:center;box-shadow:0 18px 48px rgba(0,0,0,.45),0 0 40px rgba(143,127,232,.12)}
+.acard.back1{transform:translateY(10px) scale(.965);opacity:.6;z-index:1}
+.acard.back2{transform:translateY(20px) scale(.93);opacity:.3;z-index:0}
+.acard.top{z-index:2;animation:dealIn .4s ease}
+@keyframes dealIn{from{opacity:0;transform:translateY(16px) rotate(1.5deg)}to{opacity:1;transform:none}}
+.acard .atext{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.45}
+.acard .asub{margin-top:26px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent)}
+.acard .acorner{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between}
+.roundbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--card-br);background:rgba(255,255,255,.07);color:var(--ink);cursor:pointer;transition:transform .15s;display:inline-flex;align-items:center;justify-content:center}
+.roundbtn:active{transform:scale(.88)}
+.roundbtn.on{color:var(--like)}
+.deckctl{display:flex;justify-content:center;gap:14px;margin-top:22px}
+/* gratitude */
+.gr-input{width:100%;background:var(--card);border:1px solid var(--card-br);border-radius:18px;color:var(--ink);padding:16px;font-size:15px;font-family:var(--sans);resize:none;min-height:96px;outline:none}
+.streak{display:flex;align-items:center;gap:10px;margin:16px 0;font-size:14px;color:var(--ink-dim)}
+.streak b{font-family:var(--serif);font-size:26px;color:var(--ink)}
+.gentry{background:var(--card);border:1px solid var(--card-br);border-radius:16px;padding:14px;margin-bottom:10px}
+.gentry .gd{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px}
+.gentry p{font-size:14px;line-height:1.5;color:var(--ink-dim)}
+/* profile */
+.pfhead{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--neb1),var(--neb2));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:20px}
+.pfname{font-family:var(--serif);font-style:italic;font-size:26px}
+.pftag{color:var(--ink-dim);font-size:13px;margin:4px 0 20px}
+.plabel{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-dim);margin:22px 0 10px}
+.pcard{background:var(--card);border:1px solid var(--card-br);border-radius:18px;overflow:hidden}
+.prow{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}
+.prow:last-child{border-bottom:none}
+.prow .k{color:var(--ink-dim);font-size:13px}
+.prow .v{font-size:14px;max-width:55%;text-align:right}
+.prow .v.empty{color:var(--ink-faint);font-style:italic}
+.person{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.person:last-child{border-bottom:none}
+.person .ph{font-size:18px}
+.person .pn{font-size:15px}
+.person .pa{font-size:12px;color:var(--ink-dim)}
+.person .px{margin-left:auto;background:none;border:none;color:var(--ink-faint);font-size:15px;cursor:pointer}
+.addrow{width:100%;padding:13px;background:none;border:none;color:var(--accent);font-size:14px;cursor:pointer}
+.tagwrap{display:flex;flex-wrap:wrap;gap:8px}
+/* story art + duration */
+.scard .cover{width:100%;height:100%}
+.scard .dur{font-size:10px;color:var(--ink-dim);margin-top:4px;letter-spacing:.5px}
+/* voice sheet */
+#vsheet{position:absolute;inset:0;z-index:31;display:none;align-items:flex-end;background:rgba(0,0,0,.55)}
+#vsheet.open{display:flex}
+/* feedback sheet */
+#fbsheet{position:absolute;inset:0;z-index:32;display:none;align-items:flex-end;background:rgba(0,0,0,.55)}
+#fbsheet.open{display:flex}
+#fbsheet .chip.sel{background:linear-gradient(135deg,rgba(123,92,255,.4),rgba(224,92,255,.4));border-color:var(--accent);color:var(--ink)}
+.fbnote{font-size:12px;color:var(--ink-dim);margin:-6px 0 12px;line-height:1.5}
+.vrow{display:flex;align-items:center;gap:12px;margin:14px 0}
+.vrow .vl{width:96px;font-size:13px;color:var(--ink-dim);flex-shrink:0}
+.vrow .vl b{color:var(--ink);font-weight:400}
+.vrow input[type=range]{flex:1;accent-color:var(--accent)}
+.vrow select{flex:1;min-width:0;background:var(--card);border:1px solid var(--card-br);color:var(--ink);border-radius:10px;padding:9px;font-size:13px}
+.vrow select option{background:#141128}
+/* narrator personas */
+.personas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 14px}
+.persona{border:1px solid var(--card-br);background:var(--card);border-radius:14px;padding:9px 3px;text-align:center;cursor:pointer;transition:all .2s}
+.persona.on{background:linear-gradient(135deg,rgba(123,92,255,.35),rgba(224,92,255,.35));border-color:var(--accent);box-shadow:0 0 12px rgba(201,167,255,.3)}
+.persona .pico{font-size:15px;color:var(--accent)}
+.persona .pname{font-family:var(--serif);font-style:italic;font-size:13px;margin:2px 0;color:var(--ink)}
+.persona .ptag{font-size:7.5px;letter-spacing:.4px;color:var(--ink-dim);text-transform:uppercase;line-height:1.3}
+/* player — artwork fills the top half, words & controls live below */
+#player{position:absolute;inset:0;z-index:20;display:none;flex-direction:column;background:linear-gradient(180deg,#0d0d1f 0%,#151030 100%)}
+#player.open{display:flex;animation:fadeUp .3s ease}
+#pTopHalf{position:relative;height:50%;flex-shrink:0;border-radius:0 0 30px 30px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.55);border-bottom:1px solid rgba(255,255,255,.09)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#player .ptop{position:relative;display:flex;justify-content:space-between;align-items:center;padding:18px 18px 0;z-index:3}
+#player .pmark{font-family:var(--serif);font-style:italic;font-size:20px;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+#captions{position:relative;flex:1;display:block;padding:22px 26px 36px;z-index:3;overflow-y:auto;scrollbar-width:none;-webkit-mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent);mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent)}
+#captions::-webkit-scrollbar{display:none}
+#capText{font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.7}
+#capText .w{color:rgba(238,234,252,.22);transition:color .3s ease,text-shadow .3s ease}
+#capText .w.on{color:rgba(255,255,255,.99)}
+#capText .w.cur{text-shadow:0 0 22px rgba(205,187,240,.55)}
+@keyframes capIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#player .pbottom{position:relative;z-index:3;padding:0 22px calc(20px + env(safe-area-inset-bottom))}
+.fullbtn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:none;border-radius:18px;color:#fff;font-size:13px;padding:8px 14px;cursor:pointer;backdrop-filter:blur(6px);margin-bottom:8px}
+.ptitle{font-size:13px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px}
+.pbar{height:3px;background:rgba(255,255,255,.2);border-radius:2px;cursor:pointer}
+.pbar .fill{height:100%;width:0%;background:#fff;border-radius:2px}
+.ptimes{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.55);margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.pctl{display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.pctl .side{background:none;border:none;color:#fff;cursor:pointer;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center}
+.pctl .side.on{color:var(--like)}
+#bigplay{width:66px;height:66px;border-radius:50%;border:none;background:#fff;color:#111;cursor:pointer;transition:transform .15s;display:flex;align-items:center;justify-content:center}
+#bigplay:active{transform:scale(.92)}
+.sharewrap{display:flex;justify-content:center;margin-top:10px}
+.sharebtn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:none;border-radius:22px;color:#fff;padding:10px 22px;font-size:14px;cursor:pointer;backdrop-filter:blur(6px)}
+/* sheet + modal */
+#sheet,#modal{position:absolute;inset:0;z-index:30;display:none;align-items:flex-end;background:rgba(0,0,0,.55)}
+#sheet.open,#modal.open{display:flex}
+#modal{align-items:center;justify-content:center}
+.sheetbox{width:100%;max-height:75%;overflow-y:auto;background:#141128;border-radius:26px 26px 0 0;padding:26px 24px 40px;animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(40%)}to{transform:none}}
+.sheetbox h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;margin-bottom:14px}
+.sheetbox .body{font-family:var(--serif);font-size:17px;line-height:1.7;color:var(--ink-dim);white-space:pre-wrap}
+.modalbox{width:calc(100% - 56px);background:#141128;border:1px solid var(--card-br);border-radius:24px;padding:24px;animation:fadeUp .25s ease}
+.modalbox h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;margin-bottom:16px}
+.modalbox input{width:100%;background:var(--card);border:1px solid var(--card-br);border-radius:14px;color:var(--ink);padding:12px 14px;font-size:15px;outline:none;margin-bottom:10px}
+.mbtns{display:flex;gap:10px;margin-top:12px}
+.mbtns button{flex:1;padding:12px;border-radius:16px;border:none;font-size:14px;cursor:pointer}
+.mb-ok{background:linear-gradient(135deg,var(--neb1),var(--neb2));color:#fff}
+.mb-no{background:var(--card);color:var(--ink-dim);border:1px solid var(--card-br) !important}
+/* onboarding */
+#onboard{position:absolute;inset:0;z-index:40;display:none;flex-direction:column;justify-content:center;padding:38px 30px calc(40px + env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 24%,#2a2152,#171428 72%)}
+#onboard.open{display:flex}
+#onboard .obmark{font-family:var(--serif);font-style:italic;font-weight:300;font-size:42px;text-align:center;margin-bottom:8px;background:linear-gradient(120deg,#fff,#cdbbf0,#d79ad8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#onboard .obsub{text-align:center;color:var(--ink-dim);font-size:13px;line-height:1.5;margin-bottom:44px;max-width:300px;align-self:center}
+#onboard .q{font-family:var(--serif);font-weight:300;font-size:27px;line-height:1.28;letter-spacing:-.3px;margin-bottom:22px}
+#onboard input{width:100%;background:var(--card);border:1px solid var(--card-br);border-radius:16px;color:var(--ink);padding:16px;font-size:16px;outline:none;margin-bottom:12px;transition:border-color .2s,box-shadow .2s;backdrop-filter:blur(8px)}
+#onboard input:focus{border-color:var(--accent);box-shadow:0 0 18px rgba(205,187,240,.25)}
+#obStep{animation:obStepIn .5s cubic-bezier(.22,.9,.3,1)}
+@keyframes obStepIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#onboard .obnext{width:100%;padding:16px;border:none;border-radius:18px;background:linear-gradient(135deg,var(--neb1),var(--neb2));color:#fff;font-size:16px;font-weight:600;font-family:var(--sans);cursor:pointer;margin-top:16px;box-shadow:0 12px 30px rgba(143,127,232,.4);transition:transform .15s}
+#onboard .obnext:active{transform:scale(.97)}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:30px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--ink-faint);transition:all .3s}
+.dots i.on{background:var(--accent);width:22px;box-shadow:0 0 10px rgba(205,187,240,.5)}
+#launchfx{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#000}
+#launchfx.open{display:flex}
+#launchfx .rocket{font-size:60px;animation:launch 1.6s ease forwards}
+@keyframes launch{0%{transform:translateY(120px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-360px) scale(1.4);opacity:0}}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:#241a4a;border:1px solid var(--card-br);color:var(--ink);padding:10px 20px;border-radius:20px;font-size:13px;z-index:60;animation:fadeUp .3s ease;white-space:nowrap}
+#splash{position:absolute;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 38%,#1a1340,#07070f 70%);transition:opacity .8s ease}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .sp-star{font-size:58px;color:#fff;text-shadow:0 0 26px rgba(201,167,255,.95),0 0 60px rgba(123,92,255,.6);animation:spPulse 2.2s ease-in-out infinite}
+#splash .sp-word{font-family:var(--serif);font-size:38px;letter-spacing:1px;background:linear-gradient(120deg,#fff,#c9a7ff,#e05cff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#splash .sp-sub{color:var(--ink-dim);font-size:12.5px;letter-spacing:.5px}
+@keyframes spPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12);opacity:1}}
+#paywall{position:absolute;inset:0;z-index:95;display:none;flex-direction:column;justify-content:center;padding:30px 24px;background:radial-gradient(circle at 50% 26%,#2a2152,#181430 74%);overflow-y:auto;scrollbar-width:none}
+#paywall::-webkit-scrollbar{display:none}
+#paywall.open{display:flex;animation:fadeUp .5s cubic-bezier(.22,.9,.3,1)}
+.pw-inner{margin:auto 0;width:100%}
+.pw-close{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:1px solid var(--card-br);background:rgba(255,255,255,.06);color:var(--ink-dim);font-size:14px;cursor:pointer;backdrop-filter:blur(8px);z-index:2}
+.pw-badge{font-size:11px;letter-spacing:3px;color:var(--accent);text-align:center;margin-bottom:10px}
+.pw-title{font-family:var(--serif);font-weight:300;font-size:33px;line-height:1.12;text-align:center;letter-spacing:-.4px}
+.pw-sub{color:var(--ink-dim);font-size:13.5px;line-height:1.5;text-align:center;margin:12px 4px 24px}
+.pw-feats{display:flex;flex-direction:column;gap:13px;margin-bottom:26px}
+.pw-feats>div{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.42}
+.pw-feats>div>span{color:var(--accent);flex:0 0 auto;margin-top:1px}
+.pw-plans{display:flex;flex-direction:column;gap:11px;margin-bottom:18px}
+.pw-plan{position:relative;border:1.5px solid var(--card-br);border-radius:18px;padding:15px 16px;cursor:pointer;background:var(--card);transition:all .22s;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(8px)}
+.pw-plan.sel{border-color:var(--accent);background:linear-gradient(135deg,rgba(143,127,232,.2),rgba(215,154,216,.14));box-shadow:0 0 24px rgba(205,187,240,.2)}
+.pw-plan .pn{font-size:15px;font-weight:500}
+.pw-plan .pd{font-size:11.5px;color:var(--ink-dim);margin-top:2px}
+.pw-plan .pp{font-family:var(--serif);font-size:22px}
+.pw-tag{position:absolute;top:-9px;left:16px;background:linear-gradient(135deg,var(--neb1),var(--neb2));font-size:8.5px;letter-spacing:1px;padding:3px 9px;border-radius:9px;color:#fff}
+.pw-cta{width:100%;padding:16px;border:none;border-radius:18px;background:linear-gradient(135deg,var(--neb1),var(--neb2));color:#fff;font-size:16px;font-weight:600;font-family:var(--sans);cursor:pointer;box-shadow:0 12px 32px rgba(143,127,232,.42);transition:transform .15s}
+.pw-cta:active{transform:scale(.97)}
+.pw-fine{text-align:center;font-size:10.5px;color:var(--ink-faint);margin-top:13px;line-height:1.5}
+/* minimal player controls + slide-up 'More' panel */
+.pctl-min{display:flex;align-items:center;justify-content:center;gap:40px;margin-top:10px}
+.pctl-spacer{width:48px;height:48px;flex:0 0 auto}
+#pMoreBtn{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);color:#fff;transition:transform .15s,background .2s,border-color .2s}
+#pMoreBtn:active{transform:scale(.9)}
+@media(hover:hover){#pMoreBtn:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.26)}}
+.pctl-min .side.hasnew{position:relative}
+.pctl-min .side.hasnew::after{content:'';position:absolute;top:9px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--neb2);box-shadow:0 0 8px var(--neb2)}
+#pMore{position:absolute;left:0;right:0;bottom:0;z-index:8;background:rgba(22,19,42,.97);backdrop-filter:blur(22px);border-radius:28px 28px 0 0;border-top:1px solid var(--card-br);padding:12px 22px calc(24px + env(safe-area-inset-bottom));transform:translateY(118%);transition:transform .42s cubic-bezier(.22,.9,.3,1);box-shadow:0 -16px 46px rgba(0,0,0,.6)}
+#pMore.open{transform:translateY(0)}
+.pmore-head{display:flex;flex-direction:column;align-items:center;gap:4px;margin:2px 0 12px;cursor:pointer;padding:4px 0}
+.pmore-handle{width:42px;height:4px;border-radius:2px;background:var(--card-br)}
+.pmore-close{background:none;border:none;color:var(--ink-dim);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="splash"><div class="sp-star">✦</div><div class="sp-word">Stellar</div><div class="sp-sub">made with love ♥</div></div>
+  <div class="nebula"><i></i><i></i><i></i></div>
+  <canvas id="stars"></canvas>
+
+  <!-- HOME -->
+  <div class="screen" id="screen-home">
+    <h1 class="wordmark">Stellar ✦</h1>
+    <div class="hello" id="hello"></div>
+    <div class="hero-h">want to <em>manifest?</em></div>
+    <div class="promptbar">
+      <input id="promptInput" placeholder="Describe the future you want…" maxlength="140">
+      <button class="sendbtn" id="promptSend">↑</button>
+    </div>
+    <div class="chiprow" id="themeRow"></div>
+    <div id="gentleCard"></div>
+    <div class="sechead"><h2>For you</h2><button id="editThemes">✦ Edit themes</button></div>
+    <div class="chiprow" id="storyTabs" style="margin-bottom:12px"></div>
+    <div class="grid" id="storyGrid"></div>
+    <div class="countwrap">
+      <div class="lbl">New stories, written with love, in</div>
+      <div class="count" id="countdown">00:00:00</div>
+    </div>
+  </div>
+
+  <!-- AFFIRMATIONS -->
+  <div class="screen" id="screen-affirm">
+    <h1 class="hero-h" style="font-size:30px">Affirmations</h1>
+    <div class="sub">One a day, with love from your future ♥</div>
+    <div class="deck" id="deck"></div>
+    <div class="deckctl">
+      <button class="roundbtn" id="affSpeak" title="Listen">🔊</button>
+      <button class="roundbtn" id="affNext" title="Next" style="width:56px;height:56px;background:linear-gradient(135deg,var(--neb1),var(--neb2));border:none">→</button>
+      <button class="roundbtn" id="affShare" title="Share">↗</button>
+    </div>
+  </div>
+
+  <!-- GRATITUDE -->
+  <div class="screen" id="screen-grat">
+    <h1 class="hero-h" style="font-size:30px">Gratitude</h1>
+    <div class="sub">What are you grateful for today?</div>
+    <textarea class="gr-input" id="gratInput" placeholder="Today I'm grateful for…"></textarea>
+    <button class="obnext" id="gratSave" style="width:100%;padding:14px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--neb1),var(--neb2));color:#fff;font-size:15px;cursor:pointer;margin-top:12px">Save to the stars ✦</button>
+    <div class="streak"><b id="streakN">0</b><span>day streak · every entry makes<br>your stories feel more real</span></div>
+    <div id="gratList"></div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="screen" id="screen-profile">
+    <div class="pfhead"><div class="avatar" id="pfAvatar">S</div><div class="pfname" id="pfName">—</div></div>
+    <div class="pftag">The more Stellar knows, the realer it feels.</div>
+    <button id="goPremium" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 10px;padding:13px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--neb1),var(--neb2));color:#fff;font-size:14px;font-weight:600;font-family:var(--sans);cursor:pointer;box-shadow:0 8px 24px rgba(143,127,232,.35)">✦ Unlock Stellar Premium</button>
+    <div class="plabel">✦ About me</div>
+    <div class="pcard" id="aboutCard"></div>
+    <div class="plabel">✧ My vision <span style="font-weight:400;opacity:.55;font-size:11px">— the futures Stellar writes you into</span></div>
+    <div class="pcard" id="goalsCard"></div>
+    <div class="plabel">✦ My people</div>
+    <div class="pcard" id="peopleCard"></div>
+    <div class="plabel">◐ My lifestyle</div>
+    <div class="tagwrap" id="lifeTags"></div>
+    <div class="plabel">✕ Never include</div>
+    <div class="tagwrap" id="neverTags"></div>
+    <div style="height:20px"></div>
+  </div>
+
+  <!-- PLAYER -->
+  <div id="player">
+    <div id="pTopHalf">
+      <canvas id="scene"></canvas>
+      <div class="segbar" id="segBar"><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div></div>
+      <div class="ptop">
+        <button class="roundbtn" id="pBack">←</button>
+        <div class="pmark">Stellar</div>
+        <button class="roundbtn" id="pMusic" title="Narrator &amp; sound">🎙</button>
+      </div>
+    </div>
+    <div id="captions"><div class="cap" id="capText"></div></div>
+    <div class="pbottom">
+      <div class="ptitle" id="pTitle"></div>
+      <div class="pbar" id="pBar"><div class="fill" id="pFill"></div></div>
+      <div id="narStatus" style="display:none;font-size:11.5px;color:var(--rose);font-style:italic;margin:8px 0 0;text-align:center;animation:pulseGlow 2.4s ease-in-out infinite"></div>
+      <div class="pctl-min">
+        <span class="pctl-spacer"></span>
+        <button id="bigplay"></button>
+        <button class="side" id="pMoreBtn" title="More"></button>
+      </div>
+    </div>
+    <div id="pMore">
+      <div class="pmore-head" id="pMoreHandle"><div class="pmore-handle"></div><button class="pmore-close" id="pMoreClose" aria-label="Hide"></button></div>
+      <div id="sparkRate" style="display:none;margin-bottom:12px"></div>
+      <button class="fullbtn" id="readFull" style="width:100%;justify-content:center"></button>
+      <div class="ptimes"><span id="tElapsed">00:00</span><span id="tRemain">-00:00</span></div>
+      <div class="pctl">
+        <button class="side" id="pLike"></button>
+        <button class="side" id="pRew"></button>
+        <button class="side" id="pFwd"></button>
+        <button class="side" id="pAmb"></button>
+      </div>
+      <div class="sharewrap"><button class="sharebtn" id="pShare"></button><button class="sharebtn" id="pFb" style="margin-left:10px"></button></div>
+      <div id="photoCredit" style="text-align:center;font-size:9.5px;letter-spacing:.5px;color:var(--ink-faint);margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- VOICE SETTINGS -->
+  <div id="vsheet"><div class="sheetbox">
+    <h3>Narrator ✦ voice</h3>
+    <div class="personas" id="vPersonas"></div>
+    <div style="font-size:10.5px;color:var(--ink-dim);margin:-6px 0 12px;line-height:1.4">♥ Luna, Nova, Orion &amp; Atlas narrate with real, human cloud voices (internet needed). If the cloud is out of reach, Stellar softly falls back to your device’s best voice below.</div>
+    <div class="vrow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="vl">✦ ElevenLabs voice key <small style="opacity:.6;font-weight:400">— most human · stored only on this device</small></span><input id="vEl11Key" type="password" autocomplete="off" placeholder="paste your xi-api-key…" style="width:100%;background:var(--card);border:1px solid var(--card-br);border-radius:12px;color:var(--ink);padding:11px 12px;font-size:13px;outline:none"></div>
+    <div id="vEngineStatus" style="font-size:11px;margin:2px 0 6px;line-height:1.4"></div>
+    <div style="font-size:10.5px;color:var(--ink-dim);margin:-2px 0 10px;line-height:1.4">Free key at elevenlabs.io → your profile → API Keys. Leave blank to keep the free built-in voice.</div>
+    <h3 style="margin-top:16px">Photography</h3>
+    <div class="vrow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="vl">✦ Unsplash access key <small style="opacity:.6;font-weight:400">— real photos matched to each story</small></span><input id="vUnsplashKey" type="password" autocomplete="off" placeholder="paste your Unsplash access key…" style="width:100%;background:var(--card);border:1px solid var(--card-br);border-radius:12px;color:var(--ink);padding:11px 12px;font-size:13px;outline:none"></div>
+    <div style="font-size:10.5px;color:var(--ink-dim);margin:2px 0 10px;line-height:1.4">Free key at unsplash.com/developers. Without it, Stellar still shows beautiful Unsplash photography.</div>
+    <div class="vrow"><span class="vl">Speed <b id="vRateV"></b></span><input type="range" id="vRate" min="0.6" max="1.4" step="0.02"></div>
+    <button class="fullbtn" id="vPreview">▶ Preview voice</button>
+    <h3 style="margin-top:14px">Ambient sound</h3>
+    <div class="tagwrap" id="vAmb"></div>
+    <button id="vMore" class="fullbtn" style="margin-top:16px;background:none;border:1px solid var(--card-br);color:var(--ink-dim)">⚙ Fine-tune voice ▾</button>
+    <div id="vAdvanced" style="display:none;margin-top:6px">
+      <div class="vrow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="vl">Custom voice for <b id="vCustomName">this narrator</b></span><input id="vCustomEl" autocomplete="off" placeholder="paste an ElevenLabs voice ID…" style="width:100%;background:var(--card);border:1px solid var(--card-br);border-radius:12px;color:var(--ink);padding:11px 12px;font-size:13px;outline:none"></div>
+      <div style="font-size:10.5px;color:var(--ink-dim);margin:2px 0 10px;line-height:1.4">Browse or design any voice at elevenlabs.io → Voices, copy its ID, and paste it here to use it for the selected narrator.</div>
+      <div class="vrow"><span class="vl">Voice quality</span><select id="vEl11Model"><option value="eleven_multilingual_v2">Smoothest · rich narration ♥</option><option value="eleven_turbo_v2_5">Faster · still natural</option><option value="eleven_v3">Most expressive · v3 (needs v3 access)</option></select></div>
+      <div class="vrow"><span class="vl">Backup voice</span><select id="vVoice"></select></div>
+      <div class="vrow"><span class="vl">Pitch (backup) <b id="vPitchV"></b></span><input type="range" id="vPitch" min="0.5" max="1.5" step="0.02"></div>
+      <div class="vrow"><span class="vl">Volume <b id="vVolV"></b></span><input type="range" id="vVol" min="0.1" max="1" step="0.05"></div>
+      <div class="vrow"><span class="vl">Pauses <b id="vPauseV"></b></span><input type="range" id="vPause" min="0" max="2" step="0.1"></div>
+    </div>
+  </div></div>
+
+  <!-- STORY FEEDBACK -->
+  <div id="fbsheet"><div class="sheetbox">
+    <h3>Shape your next stories ✦</h3>
+    <div class="fbnote">Tell Stellar what to change — it listens, and every story after this one adapts.</div>
+    <div class="tagwrap" id="fbChips"></div>
+    <textarea class="gr-input" id="fbText" placeholder="e.g. shorter stories · more nature · never mention offices · slower, deeper voice · more about my kids…" style="margin-top:12px;min-height:72px;font-size:14px"></textarea>
+    <div class="mbtns"><button class="mb-no" id="fbSkip">Not now</button><button class="mb-ok" id="fbApply">Apply ✦</button></div>
+    <button class="fullbtn" id="fbRewrite" style="width:100%;justify-content:center;margin-top:10px">✦ Apply &amp; tell me a new story now</button>
+  </div></div>
+
+  <!-- SHEET / MODAL -->
+  <div id="sheet"><div class="sheetbox"><h3 id="sheetTitle"></h3><div class="body" id="sheetBody"></div></div></div>
+  <div id="modal"><div class="modalbox" id="modalBox"></div></div>
+
+  <!-- ONBOARDING -->
+  <div id="onboard">
+    <div class="obmark">Stellar ✦</div>
+    <div class="obsub">Voice stories from the future you choose — made with love ♥</div>
+    <div id="obStep"></div>
+    <div class="dots" id="obDots"></div>
+  </div>
+  <div id="launchfx"><div class="rocket">🚀</div></div>
+  <div id="paywall"><div class="pw-inner">
+    <button class="pw-close" id="pwClose">✕</button>
+    <div class="pw-badge">✦ STELLAR PREMIUM</div>
+    <h2 class="pw-title">Step fully into your future</h2>
+    <p class="pw-sub" id="pwSub">Keep your future unfolding every day — in a voice that moves you.</p>
+    <div class="pw-feats">
+      <div><span>✦</span><div>Unlimited daily voice stories, written only for you</div></div>
+      <div><span>✦</span><div>A real, human narrator — warm, cinematic, alive</div></div>
+      <div><span>✦</span><div>High-resolution photography matched to every scene</div></div>
+      <div><span>✦</span><div>All five narrators &amp; ambient soundscapes</div></div>
+      <div><span>✦</span><div>Your whole vision, woven into the stories you hear</div></div>
+    </div>
+    <div class="pw-plans" id="pwPlans">
+      <div class="pw-plan sel" data-p="year"><div class="pw-tag">BEST VALUE · 2 MONTHS FREE</div><div><div class="pn">Yearly</div><div class="pd">€49.99 billed yearly</div></div><div class="pp">€4.17<span style="font-size:11px;color:var(--ink-dim)">/mo</span></div></div>
+      <div class="pw-plan" data-p="month"><div><div class="pn">Monthly</div><div class="pd">Billed monthly</div></div><div class="pp">€8.99<span style="font-size:11px;color:var(--ink-dim)">/mo</span></div></div>
+    </div>
+    <button class="pw-cta" id="pwCta">Begin Premium ✦</button>
+    <div class="pw-fine">7-day free trial · cancel anytime · restore purchases</div>
+  </div></div>
+
+  <!-- NAV -->
+  <div id="nav">
+    <button data-s="home" class="on"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3c.4 3.6 1.8 5 5.4 5.4-3.6.4-5 1.8-5.4 5.4-.4-3.6-1.8-5-5.4-5.4 3.6-.4 5-1.8 5.4-5.4z"/><circle cx="18.5" cy="17.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="5.5" cy="18.5" r=".8" fill="currentColor" stroke="none"/></svg></span><span class="lb">Stories</span></button>
+    <button data-s="affirm"><span class="ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 20.3C6 16.2 3.5 12.7 3.5 9.3 3.5 6.7 5.4 5 7.6 5c1.7 0 3 .9 3.7 2.2h1.4C13.4 5.9 14.7 5 16.4 5c2.2 0 4.1 1.7 4.1 4.3 0 3.4-2.5 6.9-8.5 11z"/></svg></span><span class="lb">Affirm</span></button>
+    <button data-s="grat"><span class="ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5"/></svg></span><span class="lb">Gratitude</span></button>
+    <button data-s="profile"><span class="ic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c0-3.7 3-5.8 6.5-5.8s6.5 2.1 6.5 5.8"/></svg></span><span class="lb">You</span></button>
+  </div>
+</div>
+<script>
+/* ============ utils ============ */
+const $=s=>document.querySelector(s);
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+/* ---- crafted SVG icon set (one consistent visual language) ---- */
+const SVG={
+ back:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ tune:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 7h9M5 12h14M5 17h6"/><circle cx="17" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="0" /><circle cx="13" cy="17" r="2" fill="currentColor" stroke="none"/></svg>',
+ book:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 1.3z"/><path d="M20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 1.3z"/></svg>',
+ rew:'<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 5a7 7 0 1 1-6.1 3.6"/><path d="M4 4.2V8.5h4.3"/><text x="12" y="14.6" font-size="7" fill="currentColor" stroke="none" text-anchor="middle" font-family="sans-serif">15</text></svg>',
+ fwd:'<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5a7 7 0 1 0 6.1 3.6"/><path d="M20 4.2V8.5h-4.3"/><text x="12" y="14.6" font-size="7" fill="currentColor" stroke="none" text-anchor="middle" font-family="sans-serif">15</text></svg>',
+ play:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="6.6" y="5.5" width="3.6" height="13" rx="1.2"/><rect x="13.8" y="5.5" width="3.6" height="13" rx="1.2"/></svg>',
+ note:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l10-2v10"/><circle cx="6.5" cy="17.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="16.5" cy="15.5" r="2.4" fill="currentColor" stroke="none"/></svg>',
+ share:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4M8.4 7.6L12 4l3.6 3.6"/><path d="M6 12v6.3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V12"/></svg>',
+ pencil:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5M4 20l1-4.2L16 5l3 3L8 19z"/></svg>',
+ send:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg>',
+ speak:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9z"/><path d="M16 8.5a4 4 0 0 1 0 7"/></svg>',
+ next:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+ archive:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="4" rx="1"/><path d="M5.5 9v8.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9M10 13h4"/></svg>',
+ restore:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V9M8.5 12.5L12 9l3.5 3.5"/><rect x="4" y="4.5" width="16" height="3.5" rx="1"/></svg>',
+ more:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+ chevup:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg>'
+};
+function heartSVG(f,sz){return '<svg viewBox="0 0 24 24" width="'+(sz||22)+'" height="'+(sz||22)+'" fill="'+(f?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20.3C6 16.2 3.5 12.7 3.5 9.3 3.5 6.7 5.4 5 7.6 5c1.7 0 3 .9 3.7 2.2h1.4C13.4 5.9 14.7 5 16.4 5c2.2 0 4.1 1.7 4.1 4.3 0 3.4-2.5 6.9-8.5 11z"/></svg>'}
+function setPlay(on){const b=$('#bigplay');if(b)b.innerHTML=on?SVG.pause:SVG.play}
+function initIcons(){
+  const set=(id,html)=>{const el=$(id);if(el)el.innerHTML=html};
+  set('#pBack',SVG.back);set('#pMusic',SVG.tune);
+  set('#readFull',SVG.book+'<span>Read the full story</span>');
+  set('#pRew',SVG.rew);set('#pFwd',SVG.fwd);set('#pAmb',SVG.note);
+  set('#pShare',SVG.share+'<span>Share</span>');set('#pFb',SVG.pencil+'<span>Feedback</span>');
+  set('#bigplay',SVG.play);set('#promptSend',SVG.send);
+  set('#affSpeak',SVG.speak);set('#affNext',SVG.next);set('#affShare',SVG.share);
+  set('#pMoreBtn',SVG.chevup);set('#pMoreClose',SVG.chev);
+}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pad=n=>String(n).padStart(2,'0');
+const fmt=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60));
+const todayStr=()=>new Date().toISOString().slice(0,10);
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#frame').appendChild(t);setTimeout(()=>t.remove(),2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* ============ state ============ */
+const DEF={onboarded:false,profile:{name:'',age:'',city:'',country:'',career:'',goal:'',mood:''},
+themes:['wealth','career'],people:[],lifestyle:[],never:[],stories:[],affIdx:0,affDate:'',
+gratitude:[],streak:0,lastGrat:'',lastDrop:'',details:{},recentLines:[],lastGentle:'',homeView:'recent',unsplashKey:''};
+/* storage that never throws — iPhone Safari private mode / tracking-prevention can block localStorage */
+let _mem={};
+const STORE={get(k){try{return localStorage.getItem(k)}catch(e){return _mem[k]??null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){_mem[k]=v}}};
+let S;try{S=JSON.parse(STORE.get('stellar')||'null')}catch(e){S=null}
+if(!S)S=JSON.parse(JSON.stringify(DEF));
+S.voice=Object.assign({name:'',persona:'wilder',rate:1,pitch:1.0,vol:1,pause:1.1,el11key:'',el11model:'eleven_multilingual_v2',customEl:{}},S.voice||{});
+if(S.voice.persona==='vega'||S.voice.persona==='lyra')S.voice.persona='luna';
+/* v3: cloud narrator plays real human audio — old slowed-down rates sound wrong on it */
+if(!S.voice.v||S.voice.v<3){S.voice.rate=1;S.voice.pitch=1;S.voice.pause=1.1;S.voice.v=3}
+if(S.voice.v<4){S.voice.el11model='eleven_multilingual_v2';S.voice.pause=Math.min(S.voice.pause,.7);S.voice.v=4}
+/* learned story preferences (fed by post-story feedback) */
+S.pref=Object.assign({len:1,boost:{},fb:[],novelty:.65,sparkYes:[],sparkNo:[]},S.pref||{});
+/* the user's real vision — pre-loaded once, editable in Profile → My vision */
+const SEED_GOALS=[]; /* shared build: no personal data — each user adds their own vision */
+if(!Array.isArray(S.goals))S.goals=S.onboarded?SEED_GOALS.map(g=>({t:g.t,d:g.d,cat:g.cat})):[];
+const save=()=>STORE.set('stellar',JSON.stringify(S));
+
+/* ============ theme banks ============ */
+const THEMES={
+wealth:{label:'Wealth',ach:['a Debt-Free Future','an Abundant Life','the First Million','Effortless Wealth','Quiet Fortune'],
+ places:['on the glass-walled penthouse terrace high above {city}','in the marble lobby of your private bank','on the deck of a yacht anchored off a silver coast','in the study of the house you paid for in full'],
+ proofs:['The account balance you glimpsed this morning no longer startles you — abundance has become your ordinary weather.','Your advisor called it "a remarkable year." You call it the natural result of trusting your own vision.','Money moves toward you now the way tides follow the moon — steadily, without struggle.'],
+ objects:['fountain pen','espresso cup','linen envelope','brass key'],sub:'MY VISION CREATES ABUNDANT WEALTH'},
+career:{label:'Career',ach:['a Recognized Genius','the Corner Office','Work That Matters','the Standing Ovation','a Legacy Fulfilled'],
+ places:['in the boardroom as the final slide fades','backstage before your keynote in {city}','at the head of the long walnut table','in your studio as the team gathers around your idea'],
+ proofs:['They quote your words back to you now — the same ideas once ignored are the ones everyone builds on.','The title on the door is yours, but what settles you is simpler: the work finally matches who you are.','Colleagues seek your eye before deciding. Your judgment has become the room’s true north.'],
+ objects:['leather notebook','conference badge','cool glass of water','silver clicker'],sub:'MY WORK ECHOES FAR BEYOND ME'},
+love:{label:'Love',ach:['a Love That Stays','the Slow Sunday Morning','Two Coffees on One Tray','a Heart at Home'],
+ places:['on the balcony at dusk, two glasses catching the last light','in the kitchen while rain writes on the windows','on a slow walk through the old quarter of {city}'],
+ proofs:['You are loved in the unhurried way you always hoped for — fully, and without performance.','The hand in yours is familiar now, and still your pulse lifts. Some miracles simply repeat.','You said the true thing out loud last night, and were met with softness. That is the whole story.'],
+ objects:['warm mug','folded note','smooth pebble from the shore','second pillow'],sub:'I GIVE AND RECEIVE LOVE FREELY'},
+family:{label:'Family',ach:['a House Full of Laughter','the Long Table','Sunday at Ours','Roots and Wings'],
+ places:['in the garden while the kids chase the last light','at the long table as plates are passed and stories overlap','in the doorway watching the whole family arrive'],
+ proofs:['The house hums with the exact chaos you once prayed for — shoes everywhere, laughter louder than the radio.','They are growing kind and curious, and they still run to you first. You are their fixed star.','Everyone is here, everyone is fed, everyone is fine. You built this warmth with your own patience.'],
+ objects:['crayon drawing','worn wooden spoon','tiny sneaker','photo still warm from the printer'],sub:'MY HOME IS A GALAXY OF WARMTH'},
+health:{label:'Health',ach:['a Body That Carries You','the Strongest Year Yet','Ten Thousand Easy Mornings','Vital Energy'],
+ places:['on the trail above {city} as your breath finds its rhythm','in the cool morning air before the city wakes','at the water’s edge after the swim'],
+ proofs:['You move through the day the way light moves through glass — nothing aches, nothing drags.','The doctor smiled at the numbers. Your body has become your most loyal ally.','Strength arrived quietly, workout by workout, until one day the hill simply wasn’t steep anymore.'],
+ objects:['cold water bottle','soft towel','heart-rate band','trail-dusted shoe'],sub:'ENERGY FLOWS THROUGH ME LIKE STARLIGHT'},
+freedom:{label:'Freedom',ach:['an Open Calendar','the One-Way Ticket','a Life on Your Own Terms','the Unhurried Decade'],
+ places:['on a slow train crossing a country you’ve never seen','in a café in a city where nobody needs you until Tuesday','on the terrace of the little house you rented for the whole season'],
+ proofs:['Your calendar answers to you now. Every yes is chosen, every no is peaceful.','You woke without an alarm and the day still went perfectly. Freedom, it turns out, is a skill you’ve mastered.','The laptop closes at noon and nothing collapses. You built a life that runs on trust.'],
+ objects:['open passport','paper map','one-way ticket','room key on a wooden fob'],sub:'I AM THE AUTHOR OF MY OWN ORBIT'},
+creativity:{label:'Creativity',ach:['the Finished Masterpiece','a Voice All Your Own','the Gallery Wall','Ideas That Land'],
+ places:['in the studio as morning light crosses the finished canvas','at the desk where the last page finally surrendered','in the gallery in {city}, your name on the wall'],
+ proofs:['The work exists now — real, finished, standing on its own. Strangers find themselves in it.','Ideas arrive faster than doubt these days. You’ve become a clear channel for your own imagination.','Someone stood before your work today and forgot the time. That was always the point.'],
+ objects:['worn brush','ink-stained key','gallery program','first printed copy'],sub:'I CREATE WORLDS FROM STARDUST'},
+peace:{label:'Peace',ach:['a Quiet Mind','the Still Morning','Room to Breathe','Unshakable Calm'],
+ places:['on the alpine balcony overlooking the valley','by the lake at first light','in the garden before anyone else is awake'],
+ proofs:['The old noise in your head has settled into weather you can watch instead of weather you’re caught in.','Nothing needs to be solved before breakfast anymore. You have made peace a place you live, not visit.','The lake is a flat mirror reflecting the jagged peaks, and your mind, for once, matches it exactly.'],
+ objects:['ceramic mug','wool blanket','smooth river stone','steaming cup of dark roast'],sub:'STILLNESS IS MY NATURAL STATE'}};
+const TIMES=['just after sunrise','in the amber hour before dusk','on a bright, wide-open morning','in the blue quiet of early evening','as the first light spills over everything','under a sky going soft and gold','in the hush just before the world wakes','with the afternoon leaning long and warm','as the stars begin their slow arrival','on a slow, unhurried afternoon','as the harbour lights begin to wake','in the first clean gold of a new day','while the house is still and sleeping','as the sky turns the colour of the inside of a shell'];
+const SENSES=['The air is cool and carries something sweet — cut grass, maybe, or the sea','Light pools across every surface like it was arranged for you','It is quiet in the way only earned mornings are quiet','A soft wind moves through, unhurried, exactly like you','Somewhere a kettle ticks as it cools, and the whole room smells of warmth','The light gilds the edges of everything, the way it does in memories','Birdsong drifts in from somewhere, careless and generous','The floor is warm underfoot and the day is in no hurry to begin','A page turns, a cup is set down, and the silence feels chosen','Everything is where it should be, and so, at last, are you','Steam curls from something warm nearby, and the morning smells like beginnings','The window frames a world that looks, this morning, as if it were painted for you','Everything here is soft at the edges, lit low and golden, in no hurry at all','A breeze lifts the curtain and sets it down again, gentle as a held breath','The light moves the way honey moves — slow, certain — across the floor','Somewhere far off a bell, a gull, or nothing at all: the good kind of nothing'];
+const FEELS=['heavy in the best way','warm against your palm','simple and real','solid, undeniable','worn smooth by use and love','lighter than you expected','familiar now, and still a small marvel','cool and certain against your skin','steady in your grip, like something kept','real in a way that still catches you off guard'];
+const MEANINGS=['proof that this is not a dream','a small anchor in a life that finally fits','evidence of every choice that led here','the ordinary made miraculous','a receipt for a hundred quiet decisions','the plainest kind of magic','a souvenir from a future you refused to stop believing in','a quiet receipt for years of courage','the future keeping its half of the bargain','something your younger self would weep to hold'];
+const PERSONBEATS=['{p} finds you and, without a word, leans into your side. You did this for them too','you hear {p} laughing somewhere in the house, and the sound lands like sunlight','{p} looks at you the way you once looked at people who had made it. Now it’s you'];
+const CLOSINGS=['You breathe in, slow. This is your life now — you grew toward it like a plant toward light.','You close your eyes and let it be true, because it is: you asked, you worked, you arrived.','Somewhere behind you a door clicks softly, the day begins, and you are exactly where you meant to be.','You place your hand over your heart, just for a second. Loved, lucky, here — that is the whole report from the future.','This is not a daydream. It is a memory from a life you are already building — so breathe it in, because it is yours.','Say it quietly, like a vow: this is who I am becoming. And then go — live it, today.','Everything you just heard is not if. It is when. And when has already begun.','You let it settle into your bones, and carry it out into the day like a lit candle.','This is the life you chose, one quiet brave decision at a time — and it chose you right back.'];
+const MEMORIES=['You remember the year everything felt uphill — how you kept going anyway, one unglamorous Tuesday at a time.','There was a night, not so long ago, when you nearly talked yourself out of all this. You are quietly glad you lost that argument.','You used to rehearse this exact moment on the way home, half-embarrassed at wanting it so much. The wanting, it turns out, was a map.','Somewhere there is an old notebook with this scene sketched in the margins. You wrote the future down, and the future read it.','You think of your younger self for a moment — tired, unsure, still showing up. You owe them this view, and you have paid it in full.','The setbacks arrive in memory now like weather reports from a country you no longer live in.','Once, someone told you to be realistic. You were — you simply used a bigger definition of real.','You remember exactly where you stood when you decided to change everything. It was an ordinary place. Most turning points are.','The first small win felt like luck. The tenth felt like a pattern. Now it simply feels like home.','You kept a promise to yourself that no one else ever heard. That, you understand now, was the whole secret.','The doubts still visit sometimes, politely, like old neighbours. You pour them coffee and they leave early.','It did not happen overnight. It happened over hundreds of nights, and this morning is their interest, compounded.','You think of the quietest version of yourself — the one who almost gave up — and send a little gratitude back across the years.','There were seasons that asked everything of you. You paid in full, and this morning is the change in your hand.','You remember choosing hope on a day that offered you none, and how that single choice rippled outward.','The no that once broke your heart turned out to be a door closing so a better one could open.','You kept going on nothing but stubbornness and a half-believed vision. Look at it all now.'];
+const REFLECT=['Abundance, you have learned, is mostly this: ordinary moments that no longer hurt.','The stars kept their side of the bargain because you kept yours.','Gratitude rises in you easily now, the way heat rises — without effort, without end.','Nothing about this day is extravagant, and that is precisely its luxury.','You take a slow breath and notice there is nothing to brace for.','The life you visualised and the life you live have finally exchanged addresses.','People ask how you did it. You always give the true, unsatisfying answer: gently, daily, on purpose.','Your calendar, your home, your mind — everything finally fits the same person.','There is a particular silence that only comes when the people are safe, the work is honest and the future is chosen. You are inside it now.','You have stopped waiting for permission. It arrived years ago; you signed it yourself.','Every small ritual of this morning — the light, the warmth, the steadiness — is a receipt for years of quiet effort.','The future used to feel like a place you were owed. Now it feels like a garden you tend.','Love turned out to be the compound interest of this life — every kind choice paying you back tenfold.','You are surrounded by more love than your younger self ever dared to budget for.','You notice, with faint surprise, that you have stopped bracing for the other shoe to drop.','Contentment, it turns out, is quieter than you imagined — and far harder to lose.','The striving has softened into something steadier: a life that simply keeps its promises.','You used to count your days in tasks. Now you count them in moments you actually felt.','There is nothing to prove this morning, and no one left to prove it to.','Enough — that word finally means something to you, and it means exactly this.','What once felt like luck now simply feels like the shape of your days.','You are not waiting for your life to begin. It has begun, and you are deep inside it.'];
+const FUTURE=['This evening there will be time — real, unhurried time — and you already know exactly how you will spend it.','Next month there is a trip circled on the calendar, chosen for joy alone.','There are new dreams forming already at the edge of this one, the way stars form at the edge of a galaxy.','Tomorrow will ask things of you, and you will answer — rested, ready, glad.','You are already planning the next kindness, the next gift, the next quiet expansion of this life.','The best part is that this is not a peak. It is a plateau — wide, walkable, yours.','Later you will call someone you love, just to say nothing important for half an hour.','And when the season turns, you will still be here — steadier, kinder, further along the orbit you chose.','There is a plan forming for the spring, and for once it asks nothing of you but delight.','You can feel the next chapter gathering at the edges — patient, generous, unafraid.','Soon you will teach someone what you learned the hard way, and watch it change them.','The calendar ahead has white space in it, on purpose, and it feels like wealth.','You will say yes to something a little terrifying this year, and it will be the making of you.','The dream is not finished — it has simply learned to walk beside you instead of ahead.'];
+const LOVENOTES=['You are worthy of every word of this — not someday, not once you have earned it, but now, exactly as you are.','Let it land in your chest and stay there: you are becoming the person your younger self quietly prayed for.','And beneath it all, like a melody you almost forget is playing, there is love — given freely, returned tenfold.','You catch your own reflection and feel, of all things, tenderness. You have finally become kind company to yourself.','You are loved here — plainly, daily, without condition — and you have learned to let it in.','This life was not built from ambition alone. It was built from love, patiently, the way coral builds a reef.','You are so gently held by this life that even the quiet feels like an embrace.','Love, you have discovered, was never the reward at the end. It was the fuel the whole way here.','You are not behind. You were never behind. You were becoming — and now you have become.','The love in this life is not loud, but it is everywhere, the way light is everywhere.','You have become a place that is safe to come home to — including for yourself.'];
+const TITLEWORDS=['Echoes','Morning','Stillness','Promise','Horizon','Orbit','Dawn'];
+function cap(s){return String(s).replace(/^\s*([a-zA-Z])/,(m,c)=>c.toUpperCase())}
+/* varied ways to OPEN a story — the biggest cause of sameness was one fixed opener */
+const OPENERS=[
+ (place,time,obj,pk)=>[`You are standing ${place}, ${time}.`,`${pk(SENSES)}.`],
+ (place,time,obj,pk)=>[`It is ${time}. You are ${place}, and the whole hour belongs to you.`,`${pk(SENSES)}.`],
+ (place,time,obj,pk)=>[`${pk(SENSES)}.`,`You are ${place}, ${time}, exactly where you meant to be.`],
+ (place,time,obj,pk)=>[`${cap(time)}. You find yourself ${place}, unhurried and awake.`,`${pk(SENSES)}.`],
+ (place,time,obj,pk)=>[`Picture it — ${place}, ${time}.`,`${pk(SENSES)}, and you belong to it completely.`],
+ (place,time,obj,pk)=>[`You come to slowly, ${place}, ${time}.`,`${pk(SENSES)}.`],
+ (place,time,obj,pk)=>[`And just like that, you are ${place}, ${time}.`,`${pk(SENSES)}.`],
+ (place,time,obj,pk)=>[`Breathe. You are ${place}, ${time}, and nothing at all is missing.`,`${pk(SENSES)}.`],
+ (place,time,obj,pk)=>[`${pk(SENSES)}, soft as a promise.`,`You are ${place}, ${time}.`]
+];
+const PROMPT_TMPL=[
+ p=>`You remember writing it down once, almost embarrassed: “${p}.” It read like a wish then; it reads like a diary entry now.`,
+ p=>`“${p}.” You said it so quietly back then. The universe, it turns out, has excellent hearing.`,
+ p=>`The thing you once only dared to whisper — “${p}” — is simply the weather of your life now.`,
+ p=>`You asked for it in plain words: “${p}.” And here it is, unremarkable and complete.`
+];
+/* gentle questions Stellar asks now and then, to keep every future specific and fresh */
+/* the user's own goals, spoken as already-achieved memories of the future */
+const GOAL_TMPL=[
+ g=>`You remember when “${g}” was only a line in a notebook; today it is simply, quietly true.`,
+ g=>`“${g}.” You wrote that once, half-daring to believe it — and here it is, a memory now.`,
+ g=>`There was a time “${g}” lived only on a list. This morning it is just part of your ordinary life.`,
+ g=>`The universe kept a promise you once made yourself: ${g.charAt(0).toLowerCase()+g.slice(1)}.`
+];
+function goalBeat(g,pick){return pick(GOAL_TMPL)((''+(g&&g.t||g)).trim().replace(/\.$/,''))}
+const GENTLE_Q=[
+ {id:'who',q:'When you picture this future, who is right there beside you?',ph:'a name — or “just me, and that’s enough”',weave:a=>`${cap(a)} is woven through the ordinary hours of this life now.`},
+ {id:'smell',q:'What tiny detail — a scent, a sound — would tell you you had finally arrived?',ph:'e.g. fresh coffee, the sea, kids laughing',weave:a=>`There it is again — ${a.toLowerCase()} — the small proof you once only imagined.`},
+ {id:'tuesday',q:'On an ordinary Tuesday in this future, what are you doing?',ph:'e.g. writing by the window, out sailing',weave:a=>`Even a plain Tuesday holds ${a.toLowerCase()} now, and you no longer take it for granted.`},
+ {id:'home',q:'Where does your future self feel most at home?',ph:'a place, real or dreamed',weave:a=>`${cap(a)} feels like home now, in a way you can finally rest inside.`},
+ {id:'wake',q:'What is the first feeling you want to wake up with?',ph:'e.g. calm, curious, grateful',weave:a=>`You wake most mornings feeling ${a.toLowerCase()} — it settled in quietly and simply stayed.`},
+ {id:'proud',q:'What is one thing your future self is quietly proud of?',ph:'big or small, it counts',weave:a=>`You are quietly proud of ${a.toLowerCase()}; it cost you something real, and it was worth every bit.`},
+ {id:'letgo',q:'What did you finally set down to get here?',ph:'a worry, a habit, an old fear',weave:a=>`You set down ${a.toLowerCase()} somewhere along the way, and the lightness never left.`},
+ {id:'sound',q:'What sound belongs to your happiest future morning?',ph:'e.g. rain, a coffee machine, quiet',weave:a=>`${cap(a)} drifts through the morning, and something in your chest unclenches.`}
+];
+
+/* surprising, adjacent future possibilities — related to a theme but NEW to the user.
+   a dash of randomness (plus cross-theme reach) keeps stories open, not closed-in. */
+const POSSIBILITIES={
+ wealth:['An opportunity you never went looking for arrives this season — a small stake in something quietly brilliant — and you surprise yourself by saying yes.','Someone you admire asks you to invest beside them in a venture you would never have found alone.','A second stream of income opens from a direction you had written off entirely.'],
+ career:['A door swings open into a field completely new to you, and to your own astonishment, you belong there.','You are asked to lend your mind to something far outside your lane, and it becomes the most alive you have felt in years.','A mentor appears from nowhere and hands you a bigger stage than you would have dared to ask for.'],
+ love:['A friendship you had taken for granted quietly deepens into something steadier and unexpected.','You meet someone whose way of seeing the world gently rearranges your own, for the better.'],
+ family:['A tradition you never planned begins almost by accident this year, and it becomes the one everyone protects.','A branch of the family you barely knew reaches out, and a whole new warmth opens up.'],
+ health:['You fall, unexpectedly, in love with a way of moving your body you had never once considered.','A small change you stumble into leaves you with energy you had forgotten was possible.'],
+ freedom:['A season opens ahead of you with no plan at all, and you let it stay gloriously unwritten.','An invitation arrives to live somewhere new for a while, and nothing is stopping you from going.'],
+ creativity:['A form you have never worked in — clay, film, a new instrument — starts calling, and you follow it just to see.','An idea arrives almost fully formed one ordinary morning, unlike anything you have made before.'],
+ peace:['You discover a small daily ritual you had never heard of, and it quietly rewires your mornings.','A quiet place you did not know existed becomes your new refuge, ten minutes from home.']
+};
+const POSS_GENERIC=['An opportunity arrives that you did not plan for, and it fits you better than the ones you did.','A chance encounter this month nudges your life onto a road you had not imagined, in the very best way.','Someone new walks in with an idea that changes what you thought you wanted, and you are grateful they did.','A possibility you would never have written down finds you anyway, and you are brave enough to say yes.','Life hands you a door you did not know was there, and you open it.'];
+/* ============ story engine ============ */
+function themePool(){return S.themes.length?S.themes:['peace']}
+function weightedTheme(){const pool=themePool();
+  const w=pool.map(k=>1+(S.pref.boost[k]||0));const tot=w.reduce((a,b)=>a+b,0);
+  let r=Math.random()*tot;for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0)return pool[i]}
+  return pool[pool.length-1]}
+function genStory(prompt,themeKey){
+  const tk=themeKey||weightedTheme(); const T=THEMES[tk]||THEMES.peace;
+  const seed=Math.floor(Math.random()*1e9); const R=mulberry32(seed);
+  const pick=a=>a[Math.floor(R()*a.length)];
+  const city=S.profile.city||'the city';
+  const bad=t=>S.never.some(n=>(''+t).toLowerCase().includes(n.toLowerCase()));
+  const safe=a=>{const f=a.filter(x=>!bad(x));return f.length?f:a};
+  const place=pick(safe(T.places)).replace('{city}',city);
+  const obj=pick(safe(T.objects));
+  const target=Math.max(45,Math.min(235,(60+Math.floor(R()*166))*(S.pref.len||1)));
+  let s=[];
+  /* varied opening — never the same skeleton twice */
+  pick(OPENERS)(place,pick(TIMES),obj,pick).forEach(l=>s.push(l));
+  if(R()<.55) s.push(`The ${obj} in your hand is ${pick(FEELS)} — ${pick(MEANINGS)}.`);
+  if(prompt) s.push(pick(PROMPT_TMPL)((''+prompt).trim().replace(/\.$/,'')));
+  s.push(pick(safe(T.proofs)));
+  /* personal details gathered from gentle questions — woven in so each life feels specific */
+  const detailBeats=[];
+  GENTLE_Q.forEach(q=>{const a=(S.details||{})[q.id];if(a&&(''+a).trim()&&!bad(a))detailBeats.push(q.weave((''+a).trim()))});
+  for(let i=detailBeats.length-1;i>0;i--){const k=Math.floor(R()*(i+1));[detailBeats[i],detailBeats[k]]=[detailBeats[k],detailBeats[i]]}
+  if(detailBeats.length&&R()<.7) s.push(detailBeats[0]);
+  /* the user's real goals, dramatised as already achieved — rotated so each story features different ones */
+  let goalBeats=(S.goals||[]).filter(g=>g&&(g.t||g)&&!bad(g.t||g)).map(g=>goalBeat(g,pick));
+  for(let i=goalBeats.length-1;i>0;i--){const k=Math.floor(R()*(i+1));[goalBeats[i],goalBeats[k]]=[goalBeats[k],goalBeats[i]]}
+  if(goalBeats.length) s.push(goalBeats[0]);
+  /* a surprising NEW possibility, related to a theme but unasked-for — with a little randomness */
+  let sparkText='';
+  {const nov=(S.pref&&typeof S.pref.novelty==='number')?S.pref.novelty:.65;
+   if(R()<nov){
+     const no=new Set((S.pref&&S.pref.sparkNo)||[]);const rec=new Set(S.recentLines||[]);
+     let src=tk;const others=Object.keys(POSSIBILITIES).filter(k=>k!==tk);
+     if(R()<.45&&others.length)src=others[Math.floor(R()*others.length)]; /* cross-theme = genuinely new */
+     let cand=[...(POSSIBILITIES[src]||[]),...POSS_GENERIC].filter(x=>!bad(x)&&!no.has(x)&&!s.includes(x));
+     cand.sort((a,b)=>(rec.has(a)?1:0)-(rec.has(b)?1:0));
+     const yes=((S.pref&&S.pref.sparkYes)||[]).filter(x=>!no.has(x)&&!s.includes(x));
+     if(yes.length&&R()<.3)sparkText=yes[Math.floor(R()*yes.length)];
+     else if(cand.length)sparkText=cand[Math.floor(R()*Math.min(6,cand.length))];
+     if(sparkText)s.push(sparkText);}}
+  /* beat pool: theme-specific proofs + personal beats + shared reflections */
+  let pool=[...safe(T.proofs).filter(p=>!s.includes(p)),...MEMORIES,...REFLECT,...FUTURE,...LOVENOTES,...detailBeats.filter(d=>!s.includes(d)),...goalBeats.filter(g=>!s.includes(g))];
+  if(S.profile.career)pool.push(`Years of ${S.profile.career.toLowerCase()} taught you patience; the universe, it turns out, was taking notes.`);
+  if(S.profile.mood)pool.push(`Even the ${S.profile.mood.toLowerCase()} days feel different now — softened, survivable, yours.`);
+  S.people.forEach(p=>{if(!bad('people')&&!bad(p.name))pool.push(pick(PERSONBEATS).replace('{p}',p.name)+'.')});
+  S.lifestyle.forEach(l=>{if(!bad(l))pool.push(`Later there will be ${l.toLowerCase()} — because this life holds room for everything you love.`)});
+  /* shuffle, then float lines you have NOT heard recently to the top so stories stop repeating */
+  for(let i=pool.length-1;i>0;i--){const k=Math.floor(R()*(i+1));[pool[i],pool[k]]=[pool[k],pool[i]]}
+  const recent=new Set(S.recentLines||[]);
+  pool.sort((a,b)=>(recent.has(a)?1:0)-(recent.has(b)?1:0));
+  /* drop sentences that are too similar to ones already in this story */
+  const STOPW=['about','after','again','their','there','these','those','which','while','would','could','every','never','always','really','simply','finally','something','someone','without','another','because','before','around','into','that','this','with','your','youre','have','they','them','from','then','than','what','when','where','like','just','into','over','under','more','most','ever','once'];
+  const sigOf=t=>{const set=new Set();(String(t).toLowerCase().match(/[a-z]{5,}/g)||[]).forEach(w=>{if(!STOPW.includes(w))set.add(w)});return set};
+  const sigCache=s.map(sigOf);
+  const tooSimilar=cand=>{const cs=sigOf(cand);if(cs.size<2)return false;
+    for(const xs of sigCache){let inter=0;cs.forEach(w=>{if(xs.has(w))inter++});
+      if(inter>=3||(inter>=2&&inter/Math.min(cs.size,xs.size||1)>=.5))return true;}
+    return false;};
+  const used=[];
+  let len=s.join(' ').length;
+  for(const b of pool){if(len/13.2+.6*s.length>=target)break;if(bad(b)||s.includes(b)||tooSimilar(b))continue;s.push(b);used.push(b);sigCache.push(sigOf(b));len+=b.length+1}
+  if(!s.some(x=>/\blove/i.test(x)))s.push(pick(LOVENOTES));
+  s.push(pick(CLOSINGS));
+  /* remember what we just used, so the next stories reach for fresh lines */
+  S.recentLines=[...used,...(sparkText?[sparkText]:[]),...(S.recentLines||[])].slice(0,64);
+  /* title — many distinct shapes, and never the same shape twice in a row */
+  const TADJ=['Golden','Quiet','Luminous','Boundless','Unhurried','Radiant','Starlit','Gentle','Fearless','Weightless','Open','Chosen','Tender','Bright','Still','Wide','Soft','Certain'];
+  const TNOUN=['Morning','Dawn','Horizon','Stillness','Promise','Orbit','Light','Hour','Return','Threshold','Awakening','Rise','Harbour','Tide','Sky'];
+  const tadj=cap(pick(TADJ)),tnoun=pick(TNOUN),ach=pick(T.ach),Ach=cap(ach);
+  const forms=[
+    ()=>`The ${tadj} ${tnoun} of ${ach}`,
+    ()=>`${Ach}, Arriving`,
+    ()=>`${tadj} ${tnoun}`,
+    ()=>`Where ${ach} Begins`,
+    ()=>`${Ach} — ${tadj} and True`,
+    ()=>`A Letter from ${ach}`,
+    ()=>`The Day ${ach} Felt Like Home`,
+    ()=>`Notes from ${ach}`,
+    ()=>`${Ach} at ${tadj} ${tnoun}`,
+    ()=>`${tadj} ${tnoun}, Already Yours`,
+    ()=>`This Is ${ach}`,
+    ()=>`${Ach}, Beginning Now`
+  ];
+  S.titleHist=Array.isArray(S.titleHist)?S.titleHist:[];
+  let _tf=Math.floor(R()*forms.length),_g=0;
+  while(S.titleHist.includes(_tf)&&_g++<10)_tf=Math.floor(R()*forms.length);
+  S.titleHist=[_tf,...S.titleHist].slice(0,5);
+  const title=forms[_tf]();
+  return {id:Date.now()+Math.floor(Math.random()*999),title,theme:tk,text:s.join(' '),seed,
+    hues:[Math.floor(R()*360),Math.floor(R()*360)],liked:false,fresh:true,date:todayStr(),spark:sparkText};
+}
+/* fresh stories twice a day — at midnight and at midday */
+function dropKey(){return todayStr()+(new Date().getHours()<12?'-night':'-noon')}
+function dailyDrop(){
+  if(S.lastDrop===dropKey())return false;
+  S.stories.forEach(st=>st.fresh=false);
+  for(let i=0;i<3;i++)S.stories.unshift(genStory(S.profile.goal||null));
+  /* older, unsaved stories drift into the Archive on their own */
+  S.stories.forEach((st,i)=>{if(i>=9&&!st.liked)st.archived=true});
+  S.stories=S.stories.slice(0,60); S.lastDrop=dropKey();
+  if(S.affDate!==todayStr()){S.affIdx++;S.affDate=todayStr();}
+  save(); return true;
+}
+
+/* ============ starfield ============ */
+(function(){const c=$('#stars'),x=c.getContext('2d');let st=[];
+function size(){c.width=c.offsetWidth;c.height=c.offsetHeight;st=Array.from({length:90},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.3+.2,p:Math.random()*Math.PI*2,s:.3+Math.random()*.7}))}
+size();addEventListener('resize',size);
+(function loop(t){x.clearRect(0,0,c.width,c.height);
+for(const s of st){const a=.25+.55*Math.abs(Math.sin(t/1400*s+s.p));x.globalAlpha=a;x.fillStyle='#cfc4ff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();}
+x.globalAlpha=1;requestAnimationFrame(loop)})(0)})();
+
+/* ============ navigation ============ */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+$('#screen-'+id).classList.add('active');
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+if(id==='affirm')renderAff(); if(id==='grat')renderGrat(); if(id==='profile')renderProfile(); if(id==='home')renderHome();}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.s));
+
+/* ============ story artwork (unique per story) ============ */
+const ART_TYPES=['planet','ridge','ocean','spiral','aurora','city','garden','window','rails'];
+function drawArt(x,W,H,st,forceType,seedOff){
+  const R=mulberry32(st.seed+7+(seedOff||0));const[h1,h2]=st.hues;
+  const type=forceType||ART_TYPES[Math.floor(R()*6)];
+  const sky=x.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,`hsl(${h1},45%,${5+R()*5}%)`);
+  sky.addColorStop(.6,`hsl(${h2},40%,${9+R()*6}%)`);
+  sky.addColorStop(1,`hsl(${h1},50%,${15+R()*8}%)`);
+  x.fillStyle=sky;x.fillRect(0,0,W,H);
+  for(let i=0;i<3;i++){const cx=R()*W,cy=R()*H*.7,r=W*(.25+R()*.4);
+    const g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+    g.addColorStop(0,`hsla(${R()>.5?h1:h2},75%,55%,${.10+R()*.12})`);g.addColorStop(1,'transparent');
+    x.fillStyle=g;x.fillRect(0,0,W,H);}
+  for(let i=0;i<120;i++){x.globalAlpha=.25+R()*.7;x.fillStyle='#fff';
+    x.beginPath();x.arc(R()*W,R()*H,R()*1.3+.2,0,7);x.fill();}
+  x.globalAlpha=1;
+  if(type==='planet'){
+    const pr=W*(.28+R()*.3),px=W*(.25+R()*.5),py=H*(.26+R()*.24);
+    const pg=x.createRadialGradient(px-pr/3,py-pr/3,pr*.1,px,py,pr);
+    pg.addColorStop(0,`hsl(${h2},70%,62%)`);pg.addColorStop(.7,`hsl(${h1},60%,32%)`);pg.addColorStop(1,`hsl(${h1},60%,10%)`);
+    x.fillStyle=pg;x.beginPath();x.arc(px,py,pr,0,7);x.fill();
+    if(R()>.35){x.strokeStyle=`hsla(${h2},80%,75%,.55)`;x.lineWidth=3+R()*5;
+      x.beginPath();x.ellipse(px,py,pr*1.55,pr*.4,-.4+R()*.8,0,7);x.stroke();}
+    x.fillStyle='hsla(0,0%,88%,.9)';x.beginPath();x.arc(R()*W,H*(.62+R()*.3),3+R()*7,0,7);x.fill();
+  }else if(type==='ridge'){
+    const g=x.createRadialGradient(W/2,H*.55,0,W/2,H*.55,W*.75);
+    g.addColorStop(0,`hsla(${h2},80%,60%,.5)`);g.addColorStop(1,'transparent');
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    for(let l=0;l<3;l++){const base=H*(.52+l*.16);
+      x.fillStyle=`hsl(${h1},32%,${11-l*3}%)`;x.beginPath();x.moveTo(0,H);x.lineTo(0,base);
+      for(let px2=0;px2<=W;px2+=W/12)x.lineTo(px2,base-R()*H*.14*(3-l)/3+(R()-.5)*H*.04);
+      x.lineTo(W,H);x.closePath();x.fill();}
+  }else if(type==='ocean'){
+    const hy=H*(.5+R()*.12),sx=W*(.3+R()*.4),sy=hy-H*(.1+R()*.14),sr=W*(.07+R()*.07);
+    const sg=x.createRadialGradient(sx,sy,0,sx,sy,sr*4.5);
+    sg.addColorStop(0,`hsla(${h2},90%,70%,.9)`);sg.addColorStop(1,'transparent');
+    x.fillStyle=sg;x.fillRect(0,0,W,hy);
+    x.fillStyle=`hsl(${h2},85%,75%)`;x.beginPath();x.arc(sx,sy,sr,0,7);x.fill();
+    x.fillStyle=`hsl(${h1},50%,9%)`;x.fillRect(0,hy,W,H-hy);
+    for(let i=0;i<60;i++){const wy=hy+R()*(H-hy);
+      const ww=R()*W*.22*(1.3-(wy-hy)/(H-hy));
+      x.fillStyle=`hsla(${h2},80%,70%,${.05+R()*.16})`;
+      x.fillRect(sx-ww/2+(R()-.5)*26,wy,ww,1.6);}
+  }else if(type==='spiral'){
+    const cx=W*(.4+R()*.2),cy=H*(.38+R()*.15);
+    for(let i=0;i<90;i++){const a=i*.25+R()*.25,r=8+i*(W*.006)+R()*8;
+      x.strokeStyle=`hsla(${i%2?h1:h2},80%,${48+R()*22}%,${.04+R()*.08})`;
+      x.lineWidth=2+R()*8;x.beginPath();x.arc(cx,cy,r,a,a+1+R());x.stroke();}
+    const cg=x.createRadialGradient(cx,cy,0,cx,cy,42);
+    cg.addColorStop(0,'rgba(255,255,255,.95)');cg.addColorStop(1,'transparent');
+    x.fillStyle=cg;x.beginPath();x.arc(cx,cy,42,0,7);x.fill();
+  }else if(type==='aurora'){
+    for(let b=0;b<4;b++){const bx=W*(.08+R()*.84),amp=18+R()*55,ph=R()*7;
+      x.beginPath();
+      for(let y2=0;y2<=H*.72;y2+=8)x.lineTo(bx+Math.sin(y2/58+ph)*amp,y2);
+      x.strokeStyle=`hsla(${b%2?h1:h2},85%,60%,.17)`;x.lineWidth=18+R()*38;x.stroke();}
+    x.fillStyle=`hsl(${h1},22%,11%)`;x.fillRect(0,H*.82,W,H*.18);
+  }else if(type==='city'){
+    x.fillStyle='hsla(50,80%,86%,.95)';x.beginPath();x.arc(W*(.2+R()*.6),H*.2,W*.085,0,7);x.fill();
+    let bx=0;while(bx<W){const bw=18+R()*44,bh=H*(.14+R()*.3);
+      x.fillStyle=`hsl(${h1},30%,8%)`;x.fillRect(bx,H-bh,bw,bh);
+      for(let wy=H-bh+6;wy<H-8;wy+=12)for(let wx=bx+4;wx<bx+bw-6;wx+=10)
+        if(R()>.62){x.fillStyle=`hsla(${h2},80%,70%,${.5+R()*.5})`;x.fillRect(wx,wy,3,5);}
+      bx+=bw+3+R()*8;}
+  }else if(type==='garden'){
+    x.fillStyle='hsla(50,80%,88%,.95)';x.beginPath();x.arc(W*(.55+R()*.3),H*.16,W*.07,0,7);x.fill();
+    x.fillStyle=`hsl(${h1},30%,9%)`;x.fillRect(0,H*.78,W,H*.22);
+    for(let t=0;t<6;t++){const tx=R()*W,th=H*(.16+R()*.2),ty=H*.8;
+      x.fillStyle=`hsl(${h1},25%,6%)`;x.fillRect(tx-2,ty-th*.55,4+R()*4,th*.55);
+      for(let b=0;b<3;b++){x.fillStyle=`hsl(${(h2+50)%360},32%,${8+R()*7}%)`;
+        x.beginPath();x.arc(tx+(R()-.5)*30,ty-th*.55-R()*24,12+R()*24,0,7);x.fill();}}
+    for(let f=0;f<26;f++){const fx=R()*W,fy=H*(.45+R()*.5);
+      const fg=x.createRadialGradient(fx,fy,0,fx,fy,6);
+      fg.addColorStop(0,`hsla(${58+R()*45},100%,70%,.9)`);fg.addColorStop(1,'transparent');
+      x.fillStyle=fg;x.beginPath();x.arc(fx,fy,6,0,7);x.fill();}
+  }else if(type==='window'){
+    x.fillStyle='rgba(9,7,20,.9)';x.fillRect(0,0,W,H);
+    const wx=W*.14,wy=H*.12,ww=W*.72,wh=H*.5;
+    const wg=x.createLinearGradient(0,wy,0,wy+wh);
+    wg.addColorStop(0,`hsl(${h1},50%,13%)`);wg.addColorStop(1,`hsl(${h2},55%,22%)`);
+    x.fillStyle=wg;x.fillRect(wx,wy,ww,wh);
+    for(let i=0;i<44;i++){x.globalAlpha=.4+R()*.6;x.fillStyle='#fff';
+      x.beginPath();x.arc(wx+R()*ww,wy+R()*wh*.8,R()*1.2+.2,0,7);x.fill();}
+    x.globalAlpha=1;
+    x.fillStyle='hsla(50,80%,88%,.95)';x.beginPath();x.arc(wx+ww*(.2+R()*.6),wy+wh*.3,ww*.08,0,7);x.fill();
+    let sx2=wx;x.fillStyle=`hsl(${h1},30%,6%)`;
+    while(sx2<wx+ww-8){const bw=10+R()*22,bh=wh*(.08+R()*.2);x.fillRect(sx2,wy+wh-bh,Math.min(bw,wx+ww-sx2),bh);sx2+=bw+2}
+    x.strokeStyle='#241a3f';x.lineWidth=10;x.strokeRect(wx,wy,ww,wh);
+    x.lineWidth=6;x.beginPath();x.moveTo(wx+ww/2,wy);x.lineTo(wx+ww/2,wy+wh);
+    x.moveTo(wx,wy+wh/2);x.lineTo(wx+ww,wy+wh/2);x.stroke();
+    x.fillStyle='#2a2048';x.fillRect(wx-14,wy+wh+4,ww+28,12);
+    const mx=wx+ww*.7;x.fillStyle=`hsl(${h2},40%,32%)`;x.fillRect(mx,wy+wh-20,22,24);
+    x.strokeStyle=`hsl(${h2},40%,40%)`;x.lineWidth=3;x.beginPath();x.arc(mx+27,wy+wh-8,7,-1.4,1.4);x.stroke();
+    x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;
+    x.beginPath();x.moveTo(mx+8,wy+wh-24);x.quadraticCurveTo(mx+2,wy+wh-38,mx+11,wy+wh-52);x.stroke();
+    const lg2=x.createRadialGradient(W*.85,H*.88,0,W*.85,H*.88,W*.55);
+    lg2.addColorStop(0,'hsla(38,90%,60%,.3)');lg2.addColorStop(1,'transparent');
+    x.fillStyle=lg2;x.fillRect(0,0,W,H);
+  }else{ /* rails */
+    const hy=H*.55,vx=W*(.4+R()*.2);
+    const gg=x.createRadialGradient(vx,hy,0,vx,hy,W*.5);
+    gg.addColorStop(0,`hsla(${h2},85%,65%,.7)`);gg.addColorStop(1,'transparent');
+    x.fillStyle=gg;x.fillRect(0,0,W,H);
+    x.fillStyle=`hsl(${h1},30%,10%)`;x.fillRect(0,hy,W,H-hy);
+    x.fillStyle=`hsl(${h1},35%,7%)`;x.beginPath();x.moveTo(0,hy);
+    for(let px2=0;px2<=W;px2+=W/8)x.lineTo(px2,hy-R()*H*.06);
+    x.lineTo(W,hy);x.closePath();x.fill();
+    x.strokeStyle='rgba(255,255,255,.16)';
+    for(let i=0;i<10;i++){const f2=.05+i/11,y2=H-(H-hy)*f2;
+      const l=W*.18+(vx-W*.18)*f2,r2=W*.82-(W*.82-vx)*f2;
+      x.lineWidth=Math.max(1,4*(1-f2));x.beginPath();x.moveTo(l,y2);x.lineTo(r2,y2);x.stroke();}
+    x.strokeStyle=`hsla(${h2},60%,72%,.85)`;x.lineWidth=3;
+    x.beginPath();x.moveTo(W*.18,H);x.lineTo(vx,hy);x.moveTo(W*.82,H);x.lineTo(vx,hy);x.stroke();
+  }
+  return type;
+}
+
+/* map story text → related scene */
+const VIEWMAP=[
+ [/sea|ocean|yacht|lake|shore|coast|water|swim|tide|silver/i,'ocean'],
+ [/alpine|trail|mountain|valley|peak|hill|ridge|breath finds/i,'ridge'],
+ [/garden|kids|children|family|tree|grass|backyard|laughter|chaos/i,'garden'],
+ [/kitchen|study|desk|\broom\b|house|home|table|doorway|window|pillow|blanket|mug|coffee|cup|notebook|page|canvas|studio/i,'window'],
+ [/boardroom|city|penthouse|skyline|office|keynote|bank|gallery|stage|title|colleagues|calendar/i,'city'],
+ [/train|ticket|passport|travel|country|café|journey|road|trip/i,'rails'],
+ [/star|galaxy|orbit|space|universe|cosmos|gravity/i,'spiral'],
+ [/calm|still|quiet|peace|breath|silence|settled/i,'aurora']];
+const VIEWFB={wealth:'city',career:'city',love:'window',family:'garden',health:'ridge',freedom:'rails',creativity:'spiral',peace:'aurora'};
+function classifyScene(txt,fb){for(const[re,t]of VIEWMAP)if(re.test(txt))return t;return fb}
+function computeViews(st){const fb=VIEWFB[st.theme]||'aurora';
+  const seg=Math.ceil(st.text.length/5),out=[];
+  for(let i=0;i<5;i++){let t=classifyScene(st.text.slice(i*seg,(i+1)*seg),fb);
+    if(i&&t===out[i-1])t=ART_TYPES[(ART_TYPES.indexOf(t)+1+i)%ART_TYPES.length];
+    out.push(t)}
+  return out}
+
+/* floating hearts when something is loved */
+function heartBurst(e){const fr=$('#frame').getBoundingClientRect();
+  for(let i=0;i<6;i++){const s=document.createElement('span');s.className='fheart';s.textContent='♥';
+    s.style.left=((e&&e.clientX?e.clientX-fr.left:fr.width/2))+'px';
+    s.style.top=((e&&e.clientY?e.clientY-fr.top:fr.height/2))+'px';
+    s.style.color=['#ff9ec7','#e05cff','#c9a7ff'][i%3];s.style.fontSize=(10+Math.random()*13)+'px';
+    $('#frame').appendChild(s);
+    const dx=(Math.random()-.5)*90,dy=-60-Math.random()*80;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      s.style.transform=`translate(${dx}px,${dy}px) scale(${.6+Math.random()})`;s.style.opacity='0'}));
+    setTimeout(()=>s.remove(),1250)}}
+
+/* ============ home ============ */
+function renderHome(){
+  $('#hello').textContent=S.profile.name?`welcome back, ${S.profile.name} ♥`:'made with love ♥';
+  renderGentle();
+  const row=$('#themeRow');row.innerHTML='';
+  Object.keys(THEMES).forEach(k=>{if(!S.themes.includes(k))return;
+    const c=document.createElement('div');c.className='chip on';c.textContent='✦ '+THEMES[k].label;
+    c.onclick=()=>{const st=genStory($('#promptInput').value.trim()||S.profile.goal||null,k);S.stories.unshift(st);save();renderHome();openPlayer(st)};row.appendChild(c);});
+  /* Recent · Saved · Archive */
+  const view=S.homeView||'recent';
+  const cnt={recent:S.stories.filter(s=>!s.archived).length,saved:S.stories.filter(s=>s.liked).length,archive:S.stories.filter(s=>s.archived&&!s.liked).length};
+  const tabRow=$('#storyTabs');
+  if(tabRow){tabRow.innerHTML='';
+    [['recent','✦ Recent'],['saved','♥ Saved'],['archive','🗄 Archive']].forEach(([v,l])=>{
+      const c=document.createElement('div');c.className='chip'+(view===v?' on':'');
+      c.textContent=l+(cnt[v]?' '+cnt[v]:'');
+      c.onclick=()=>{S.homeView=v;save();renderHome()};tabRow.appendChild(c);});}
+  const list=view==='saved'?S.stories.filter(s=>s.liked)
+    :view==='archive'?S.stories.filter(s=>s.archived&&!s.liked)
+    :S.stories.filter(s=>!s.archived);
+  const g=$('#storyGrid');g.innerHTML='';
+  if(!list.length){const msg=view==='saved'?'No saved stories yet — tap ♥ on a story you love to keep it here ✦'
+    :view==='archive'?'Nothing archived yet. Older stories drift here on their own.'
+    :'Your first stories are being written among the stars, with love…';
+    g.innerHTML='<div style="grid-column:1/-1;color:var(--ink-faint);text-align:center;padding:30px 12px;font-style:italic">'+msg+'</div>';}
+  list.forEach(st=>{const d=document.createElement('div');d.className='scard'+(st.fresh&&!st.archived?' fresh':'');
+    d.innerHTML=`<canvas class="cover" width="540" height="720"></canvas><div class="shade"></div>
+    ${st.fresh&&!st.archived?'<div class="newbadge">NEW</div>':''}
+    <button class="likebtn ${st.liked?'on':''}" title="Save to highlights">${heartSVG(st.liked,17)}</button>
+    <button class="archbtn" title="${st.archived?'Restore':'Archive'}" style="position:absolute;top:10px;left:46px;background:rgba(0,0,0,.35);border:none;border-radius:50%;width:30px;height:30px;color:#fff;cursor:pointer;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center">${st.archived?SVG.restore:SVG.archive}</button>
+    <div class="meta"><div class="tag">${THEMES[st.theme]?.label||st.theme}</div><h3>${esc(st.title)}</h3>
+    <div class="dur">▶ ${fmt(estimateDur(st.text))} · ✦ 5 scenes</div></div>`;
+    const vt=computeViews(st)[0],cx2=d.querySelector('canvas').getContext('2d');
+    drawArt(cx2,540,720,st,vt);
+    photoInto(cx2,540,720,vt,st.seed,st.text.slice(0,Math.ceil(st.text.length/5)));
+    d.querySelector('.likebtn').onclick=e=>{e.stopPropagation();st.liked=!st.liked;buzz(12);
+      if(st.liked)heartBurst(e);save();renderHome()};
+    d.querySelector('.archbtn').onclick=e=>{e.stopPropagation();st.archived=!st.archived;if(st.archived)st.fresh=false;save();renderHome()};
+    d.onclick=()=>openPlayer(st); g.appendChild(d);});
+}
+$('#promptSend').onclick=()=>{const v=$('#promptInput').value.trim();if(!v){toast('Describe your future first ✦');return}
+  const st=genStory(v);S.stories.unshift(st);$('#promptInput').value='';save();renderHome();openPlayer(st)};
+$('#promptInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#promptSend').click()});
+$('#editThemes').onclick=()=>{
+  modal(`<h3>Edit themes</h3><div class="tagwrap" id="mThemes"></div>
+  <div class="mbtns"><button class="mb-ok" id="mDone">Done</button></div>`);
+  const w=$('#mThemes');Object.keys(THEMES).forEach(k=>{const c=document.createElement('div');
+    c.className='chip'+(S.themes.includes(k)?' on':'');c.textContent=THEMES[k].label;
+    c.onclick=()=>{S.themes.includes(k)?S.themes=S.themes.filter(t=>t!==k):S.themes.push(k);c.classList.toggle('on');save()};w.appendChild(c);});
+  $('#mDone').onclick=()=>{closeModal();renderHome()};};
+
+/* ============ gentle questions — asked now and then, woven into future stories ============ */
+function nextGentleQ(){return GENTLE_Q.find(q=>!(((S.details||{})[q.id]||'')+'').trim())}
+function renderGentle(){const el=$('#gentleCard');if(!el)return;
+  const q=nextGentleQ();
+  if(!q||S.lastGentle===todayStr()){el.style.display='none';el.innerHTML='';return}
+  el.style.display='block';
+  el.innerHTML='<div style="background:var(--card);border:1px solid var(--card-br);border-radius:20px;padding:15px 16px 13px;margin:2px 0 16px;backdrop-filter:blur(8px)">'
+   +'<div style="font-family:var(--serif);font-size:16.5px;line-height:1.35;margin-bottom:10px">✦ '+esc(q.q)+'</div>'
+   +'<input id="gentleInput" maxlength="120" placeholder="'+esc(q.ph)+'" style="width:100%;background:rgba(0,0,0,.22);border:1px solid var(--card-br);border-radius:13px;color:var(--ink);padding:11px 13px;font-size:14px;outline:none;box-sizing:border-box">'
+   +'<div style="display:flex;gap:8px;margin-top:10px">'
+   +'<button id="gentleSkip" style="background:none;border:1px solid var(--card-br);color:var(--ink-dim);border-radius:13px;padding:9px 14px;font-size:13px;cursor:pointer">Maybe later</button>'
+   +'<button id="gentleSave" style="flex:1;background:linear-gradient(135deg,var(--neb1),var(--neb2));border:none;color:#fff;border-radius:13px;padding:9px 14px;font-size:13px;cursor:pointer">Add to my story ✦</button>'
+   +'</div>'
+   +'<div style="font-size:10.5px;color:var(--ink-faint);margin-top:9px;font-style:italic">The more Stellar knows, the less your stories repeat.</div>'
+   +'</div>';
+  const inp=$('#gentleInput');
+  $('#gentleSave').onclick=()=>{const v=inp.value.trim();if(!v){toast('Add a few words, or tap Maybe later ♥');return}
+    S.details=S.details||{};S.details[q.id]=v;S.lastGentle=todayStr();save();heartBurst(null);toast('Woven into your future ♥');renderGentle()};
+  $('#gentleSkip').onclick=()=>{S.lastGentle=todayStr();save();renderGentle()};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')$('#gentleSave').click()});
+}
+/* countdown */
+setInterval(()=>{const n=new Date(),m=new Date(n);
+  if(n.getHours()<12)m.setHours(12,0,0,0);else m.setHours(24,0,0,0);
+  const s=Math.max(0,(m-n)/1000|0);
+  $('#countdown').textContent=pad(s/3600|0)+':'+pad(s/60%60|0)+':'+pad(s%60);
+  if(dailyDrop()){renderHome();toast('♥ New stories from your future, written with love')}},1000);
+
+/* ============ modal / sheet ============ */
+function modal(html){$('#modalBox').innerHTML=html;$('#modal').classList.add('open')}
+function closeModal(){$('#modal').classList.remove('open')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+function sheet(title,body){$('#sheetTitle').textContent=title;$('#sheetBody').textContent=body;$('#sheet').classList.add('open')}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('open')};
+function ask(title,fields,cb){
+  modal(`<h3>${title}</h3>${fields.map((f,i)=>`<input id="mf${i}" placeholder="${f.ph}" value="${esc(f.val||'')}">`).join('')}
+  <div class="mbtns"><button class="mb-no" id="mNo">Cancel</button><button class="mb-ok" id="mOk">Save</button></div>`);
+  $('#mf0').focus();$('#mNo').onclick=closeModal;
+  $('#mOk').onclick=()=>{cb(fields.map((_,i)=>$('#mf'+i).value.trim()));closeModal()};}
+async function shareText(t){try{if(navigator.share){await navigator.share({text:t+'\n— via Stellar ✦'})}else{await navigator.clipboard.writeText(t+'\n— via Stellar ✦');toast('Copied to clipboard ✦')}}catch(e){}}
+/* a beautiful, shareable story card (space art + title + a line from the story) */
+function drawWrapped(x,text,cx,topY,maxW,lh,font,fill){x.font=font;x.fillStyle=fill;x.textAlign='center';
+  const words=text.split(' ');let line='';const lines=[];
+  for(const w of words){const tt=line?line+' '+w:w;if(x.measureText(tt).width>maxW&&line){lines.push(line);line=w}else line=tt}
+  if(line)lines.push(line);lines.forEach((ln,i)=>x.fillText(ln,cx,topY+i*lh));return topY+lines.length*lh}
+function shareStoryCard(st){try{buzz(12);const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  drawArt(x,W,H,st,computeViews(st)[0]);
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(5,5,15,.30)');g.addColorStop(.5,'rgba(5,5,15,.34)');g.addColorStop(1,'rgba(5,5,15,.94)');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='#c9a7ff';x.font='700 26px Georgia, serif';x.textAlign='center';x.fillText('✦  S T E L L A R  ✦',W/2,120);
+  const quote=((st.text||'').split(/(?<=[.!?…])\s/)[0]||st.text||'').slice(0,170);
+  let y=760;y=drawWrapped(x,'“'+quote+'”',W/2,y,W-170,58,'italic 42px Georgia, serif','#ffffff');
+  y+=64;drawWrapped(x,st.title||'A future, already yours',W/2,y,W-200,46,'600 36px Georgia, serif','#ead9ff');
+  x.fillStyle='rgba(255,255,255,.66)';x.font='24px -apple-system, sans-serif';x.fillText('a voice story from your future ♥',W/2,H-72);
+  c.toBlob(async(blob)=>{if(!blob){toast('Could not make the card');return}
+    const file=new File([blob],'stellar-story.png',{type:'image/png'});
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:'“'+(st.title||'My future')+'” ✦ made in Stellar'});return}}catch(e){}
+    const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='stellar-story.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Story card saved ✦');},'image/png');
+  }catch(e){toast('Sharing not available here')}}
+
+/* ============ voice ============ */
+let VOICE=null;
+function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
+  VOICE=vs.find(v=>/samantha|serena|aria|jenny|libby|sonia|natural|google uk english female/i.test(v.name))||vs.find(v=>/female/i.test(v.name))||vs[0]||null}
+if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if($('#vsheet').classList.contains('open'))fillVoices()}}
+/* ---- 5 narrator personas — real human-sounding cloud voices ---- */
+const PERSONAS=[
+ {id:'luna', name:'Luna', gender:'F',icon:'♥',tag:'Soft · loving',   ai:'nova',   el:'EXAVITQu4vr4xnSDxMaL',rate:.97,pitch:1.0, pause:1.2,amb:'Hideaway',
+  style:'soft, intimate, loving voice, like telling a bedtime story to someone you adore'},
+ {id:'nova', name:'Nova', gender:'F',icon:'♀',tag:'Warm · bright',   ai:'shimmer',el:'XrExE9yKIg1WjnnlVkGX',rate:1,  pitch:1.02,pause:.8, amb:'Cosmic Drift',
+  style:'warm, bright, gently joyful voice with an audible smile'},
+ {id:'orion',name:'Orion',gender:'M',icon:'♂',tag:'Deep · cinematic',ai:'onyx',   el:'onwK4e9ZLuTAKqWW03F9',rate:.95,pitch:.9,  pause:1.0,amb:'Deep Space',
+  style:'deep, calm, cinematic movie-trailer voice, unhurried and full of quiet awe'},
+ {id:'atlas',name:'Atlas',gender:'M',icon:'♂',tag:'Clear · uplifting',ai:'echo',  el:'JBFqnCBsd6RMkjVDRZzb',rate:1.02,pitch:.97,pause:.6, amb:'Starlight',
+  style:'clear, warm, encouraging voice, like a kind coach who believes in you'},
+ {id:'wilder',name:'Wilder',gender:'M',icon:'✦',tag:'Documentary · awe',ai:'onyx',el:'JBFqnCBsd6RMkjVDRZzb',rate:.94,pitch:.93,pause:1.0,amb:'Deep Space',
+  style:'a deep, awed nature-documentary narrator, hushed with wonder, savouring every word'},
+ {id:'gravel',name:'Gravel',gender:'M',icon:'◆',tag:'Deep · soulful',ai:'onyx',el:'pqHfZKP75CvOlQylNhV4',rate:.93,pitch:.88,pause:1.05,amb:'Hideaway',
+  style:'a deep, warm, soulful voice full of gentle gravitas, like a wise old friend speaking just to you'},
+ {id:'titan',name:'Titan',gender:'M',icon:'▲',tag:'Bold · powerful',ai:'echo',el:'nPczCjzI2devNBz1zQrb',rate:1.0,pitch:.95,pause:.7,amb:'Starlight',
+  style:'a bold, powerful, motivating voice, warm but commanding, like a champion in your corner'},
+ {id:'orbit',name:'ORBIT-7',gender:'R',icon:'🤖',tag:'Ship computer', rate:1.05,pitch:.6, pause:.15,amb:'Off',robot:true}];
+const FEM_RE=/female|samantha|aria|jenny|zira|susan|hazel|sonia|libby|serena|michelle|catherine|karen|moira|tessa|victoria|zoe|emma|ava|allison|kate|natasha|salli|joanna|kendra|kimberly|clara|amber/i;
+const MAL_RE=/\bmale\b|david|mark|\bguy\b|ryan|george|daniel|\balex\b|thomas|fred|oliver|liam|matthew|brandon|christopher|eric|jacob|james|brian|kevin|arthur|william/i;
+function personaOf(){return PERSONAS.find(p=>p.id===S.voice.persona)||PERSONAS[0]}
+/* rank voices by how human they sound: Natural/Neural/Online voices first */
+function vScore(v){let s=0;const n=v.name;
+  if(/natural/i.test(n))s+=4;if(/neural/i.test(n))s+=4;if(/online/i.test(n))s+=2;
+  if(/google/i.test(n))s+=2;if(/premium|enhanced|hd/i.test(n))s+=3;
+  if(v.localService===false)s+=1;if(/en-(US|GB)/i.test(v.lang))s+=1;return s}
+function getVoice(){
+  if(S.voice.name){const v=speechSynthesis.getVoices().find(v=>v.name===S.voice.name);if(v)return v}
+  const p=personaOf();
+  const vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
+  if(!vs.length)return VOICE;
+  if(p.robot){ /* deliberately pick the most machine-like (lowest-ranked) voice */
+    return [...vs].sort((a,b)=>vScore(a)-vScore(b))[0]}
+  const pool=vs.filter(v=>p.gender==='F'?FEM_RE.test(v.name):(!FEM_RE.test(v.name)&&MAL_RE.test(v.name)));
+  return [...(pool.length?pool:vs)].sort((a,b)=>vScore(b)-vScore(a))[0]||VOICE}
+/* ---- Stellar Cloud Voices: fetches real, human-sounding narration audio.
+       Falls back to the device's best voice only if the cloud can't be reached. ---- */
+const TTS={cache:new Map(),order:[],pending:new Map(),align:new Map(),ok:true,fails:0};
+function aiVoiceOf(){const p=personaOf();return p.ai||'nova'}
+/* ---- ElevenLabs (primary, most human, when an API key is set) ---- */
+function el11VoiceOf(){const p=personaOf();return (S.voice.customEl&&S.voice.customEl[p.id])||p.el||'EXAVITQu4vr4xnSDxMaL'}
+function useEl(){return !!(S.voice.el11key&&S.voice.el11key.length>10&&!personaOf().robot)}
+/* v3 emotion tags, index-matched to the tone palette so the mood shifts line to line */
+const EL_TAGS=['[whispering]','[excited]','[in awe]','[tenderly]','[with deep emotion]','[warmly]','[hopeful]','[softly]','[moved]','[joyfully]','[reverent]','[triumphant]'];
+const EL_HOT=['[with sudden, fierce intensity]','[voice swelling, almost breaking]','[breathless with wonder]','[passionately]'];
+function el11Hot(idx){return EL_HOT[(typeof idx==='number'?idx:0)%EL_HOT.length]}
+function el11Tag(text,idx){const seed=(typeof P!=='undefined'&&P.seed)||0;
+  const i=(typeof idx==='number')?(idx*7+seed)%EL_TAGS.length:(h32(text)%EL_TAGS.length);return EL_TAGS[i]}
+function ttsKey(t){return (useEl()?'el:'+el11VoiceOf()+':'+(S.voice.el11model||'eleven_multilingual_v2'):'poll:'+aiVoiceOf())+'|'+t}
+function cacheBlob(key){return b=>{if(!b||b.size<800)throw 0;
+  const u=URL.createObjectURL(b);TTS.cache.set(key,u);TTS.order.push(key);
+  if(TTS.order.length>70){const k=TTS.order.shift();try{URL.revokeObjectURL(TTS.cache.get(k))}catch(e){}TTS.cache.delete(k)}
+  TTS.pending.delete(key);TTS.fails=0;return u}}
+/* deterministic per-sentence "mood" so every line is acted a little differently —
+   alive and human, never the same flat read twice */
+function h32(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
+/* a wide emotional palette — each line is acted with a clearly different feeling,
+   pace and energy, so no two sentences in a row ever sound the same */
+const TONES=[
+ 'almost a whisper, close and warm, drawing the listener in',
+ 'with bright, rising excitement, as if you can hardly wait to tell them',
+ 'with quiet awe, breath caught, as if witnessing something breathtaking for the first time',
+ 'slowly and tenderly, savouring every single word',
+ 'with a warm, playful smile you can clearly hear',
+ 'with calm, grounded certainty — steady, reassuring, unhurried',
+ 'with soft, glowing hope that builds and lifts towards the end of the line',
+ 'hushed and intimate, like a secret shared in the dark',
+ 'with gentle, heartfelt emotion, voice almost trembling, moved to happy tears',
+ 'with light, buoyant, joyful energy, alive and dancing',
+ 'thoughtful and reflective, as if remembering something precious',
+ 'with proud, radiant warmth, quietly celebrating how far they have come'];
+/* pick a tone by SENTENCE POSITION (not just text) so consecutive lines always contrast.
+   the *7 stride is coprime with the list length, so neighbours land far apart in the palette;
+   a per-story seed keeps each story feeling fresh. */
+function toneFor(text,idx){
+  const seed=(typeof P!=='undefined'&&P.seed)||0;
+  const i=(typeof idx==='number')?(idx*7+seed)%TONES.length:(h32(text)%TONES.length);
+  return TONES[i]}
+function ttsPrompt(text,pos,idx){const p=personaOf();
+  const tone=toneFor(text,idx);
+  const arc=pos==='open'?' This is the very first line — draw the listener in gently, like the start of a bedtime story.'
+    :pos==='close'?' This is the final line — land it softly and warmly, like a loving goodnight.':'';
+  return 'You are narrating one line of an intimate, dreamy audio story about the listener’s own beautiful future.'+arc+
+   ' Read it aloud exactly as written, word for word, in a '+(p.style||'warm, natural storytelling voice')+
+   ', '+tone+'. Give THIS line its own distinct feeling — noticeably different in tone, pitch, pace and energy from the line before it, so the narration never sounds flat, monotone or robotic. Breathe at the commas, let the sentence flow with real human rhythm and feeling. Speak only the sentence itself, nothing else: '+text}
+function ttsFetch(text,pos,idx){
+  text=text.trim();if(!text)return Promise.resolve(null);pos=pos||'mid';
+  /* key by provider + tone-index so each provider/mood caches separately */
+  const key=ttsKey(text)+'|'+pos+'|'+(typeof idx==='number'?idx:'x');
+  if(TTS.cache.has(key))return Promise.resolve(TTS.cache.get(key));
+  if(TTS.pending.has(key))return TTS.pending.get(key);
+  const el=useEl();
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),el?35000:22000);
+  let p;
+  if(el){
+    const vid=el11VoiceOf(),chosen=S.voice.el11model||'eleven_multilingual_v2';
+    const _seed=(typeof P!=='undefined'&&P.seed)||0;
+    const _surprise=(typeof idx==='number')&&(((idx+(_seed%4))%4)===0); /* a surprising tone shift ~1 line in 4 */
+    const mk=model=>{
+      const tag=model==='eleven_v3'?((_surprise?el11Hot(idx):el11Tag(text,idx))+' '):'';
+      const body={text:tag+text,model_id:model,
+        voice_settings:_surprise?{stability:.18,similarity_boost:.8,style:.62,use_speaker_boost:true}
+                                 :{stability:.32,similarity_boost:.82,style:.48,use_speaker_boost:true}};
+      if(typeof idx==='number'&&typeof P!=='undefined'&&P.sent){
+        if(P.sent[idx-1])body.previous_text=P.sent[idx-1].text.trim();
+        if(P.sent[idx+1])body.next_text=P.sent[idx+1].text.trim();}
+      return {body,prefix:tag.length};};
+    /* with-timestamps gives per-character timing so captions stay perfectly in sync */
+    const call=model=>{const m=mk(model);
+      return fetch('https://api.elevenlabs.io/v1/text-to-speech/'+vid+'/with-timestamps?output_format=mp3_44100_128',
+        {method:'POST',signal:ctl.signal,headers:{'xi-api-key':S.voice.el11key,'Content-Type':'application/json'},body:JSON.stringify(m.body)})
+       .then(r=>{if(!r.ok){const e=new Error('el'+r.status);e.status=r.status;throw e}return r.json()})
+       .then(j=>({j,prefix:m.prefix}));};
+    p=call(chosen)
+      .catch(e=>{if(chosen!=='eleven_multilingual_v2'&&e.status!==401&&e.status!==403&&e.status!==429)return call('eleven_multilingual_v2');throw e;})
+      .then(res=>{clearTimeout(to);const j=res.j;
+        const b64=j.audio_base64||j.audio;const bin=atob(b64);const arr=new Uint8Array(bin.length);
+        for(let z=0;z<bin.length;z++)arr[z]=bin.charCodeAt(z);
+        const blob=new Blob([arr],{type:'audio/mpeg'});if(blob.size<600)throw 0;
+        const u=URL.createObjectURL(blob);TTS.cache.set(key,u);TTS.order.push(key);
+        const al=j.alignment||j.normalized_alignment;
+        if(al&&al.character_start_times_seconds)TTS.align.set(u,{starts:al.character_start_times_seconds,n:al.character_start_times_seconds.length,prefix:res.prefix||0,_last:0});
+        if(TTS.order.length>70){const k=TTS.order.shift();const old=TTS.cache.get(k);try{URL.revokeObjectURL(old)}catch(e){}TTS.align.delete(old);TTS.cache.delete(k)}
+        TTS.pending.delete(key);TTS.fails=0;return u;})
+      .catch(e=>{clearTimeout(to);TTS.pending.delete(key);const st2=e&&e.status;
+        if(!TTS.elWarned){TTS.elWarned=true;
+          if(st2===429||st2===402){openPaywall('voice');}
+          else toast(st2===401||st2===403?'ElevenLabs key rejected — check it in 🎙 settings'
+            :st2===422||st2===400?'ElevenLabs couldn’t use that voice/model — check 🎙 settings'
+            :'ElevenLabs unreachable — using the free voice for now');}
+        return null;});
+  }else{clearTimeout(to);p=Promise.resolve(null);}
+  TTS.pending.set(key,p);return p}
+/* one-off spoken line (affirmations, previews) with graceful fallback */
+let soloAudio=null;
+async function speakText(t){
+  speechSynthesis.cancel();if(soloAudio){soloAudio.pause();soloAudio=null}
+  if(!personaOf().robot&&TTS.ok&&useEl()){const u=await ttsFetch(t);
+    if(u){soloAudio=new Audio(u);soloAudio.volume=S.voice.vol;soloAudio.playbackRate=S.voice.rate;soloAudio.play().catch(()=>{});return}}
+  const u2=new SpeechSynthesisUtterance(t);const v=getVoice();if(v)u2.voice=v;
+  u2.rate=Math.min(1,S.voice.rate*.9);u2.pitch=S.voice.pitch;u2.volume=S.voice.vol;speechSynthesis.speak(u2)}
+function cps(){return Math.max(6,15.2*(S.voice.rate||.92))}
+function estimateDur(text){const n=(text.match(/[.!?…]+/g)||['.']).length;
+  return text.length/cps()+(S.voice.pause||0)*Math.max(0,n-1)}
+
+/* ---- voice settings sheet (5 controls) ---- */
+function fillVoices(){const sel=$('#vVoice');const vs=speechSynthesis.getVoices()
+  .sort((a,b)=>(b.lang.startsWith('en')-a.lang.startsWith('en'))||a.name.localeCompare(b.name));
+  sel.innerHTML='<option value="">Auto ✦ (best available)</option>'+vs.map(v=>
+   `<option value="${esc(v.name)}"${v.name===S.voice.name?' selected':''}>${esc(v.name)} · ${v.lang}</option>`).join('')}
+function vLabels(){$('#vRateV').textContent=(+S.voice.rate).toFixed(2)+'×';
+  $('#vPitchV').textContent=(+S.voice.pitch).toFixed(2);
+  $('#vVolV').textContent=Math.round(S.voice.vol*100)+'%';
+  $('#vPauseV').textContent=(+S.voice.pause).toFixed(1)+'s'}
+function syncVoiceUI(){$('#vRate').value=S.voice.rate;$('#vPitch').value=S.voice.pitch;
+  $('#vVol').value=S.voice.vol;$('#vPause').value=S.voice.pause;vLabels();
+  if($('#vEl11Key'))$('#vEl11Key').value=S.voice.el11key||'';
+  if($('#vEl11Model'))$('#vEl11Model').value=S.voice.el11model||'eleven_multilingual_v2';
+  if($('#vUnsplashKey'))$('#vUnsplashKey').value=S.unsplashKey||'';
+  if($('#vCustomEl')){$('#vCustomEl').value=(S.voice.customEl&&S.voice.customEl[personaOf().id])||'';const cn=$('#vCustomName');if(cn)cn.textContent=personaOf().name;}
+  const es=$('#vEngineStatus');if(es){es.innerHTML=useEl()?('✓ Narrating with ElevenLabs · <b>'+(personaOf().name)+'</b> — smooth human voice'):(personaOf().robot?'ORBIT-7 uses your device voice by design.':'Using the free built-in voice. Add a key above for a smooth, human narrator ♥');es.style.color=useEl()?'var(--accent)':'var(--ink-dim)';}
+  const pw=$('#vPersonas');pw.innerHTML='';
+  PERSONAS.forEach(p=>{const el=document.createElement('div');
+    el.className='persona'+(S.voice.persona===p.id?' on':'');
+    el.innerHTML=`<div class="pico">${p.icon}</div><div class="pname">${p.name}</div><div class="ptag">${p.tag}</div>`;
+    el.onclick=()=>{S.voice.persona=p.id;S.voice.rate=p.rate;S.voice.pitch=p.pitch;S.voice.pause=p.pause;
+      S.voice.name='';const ai=AMB.list.indexOf(p.amb);
+      if(ai>=0){AMB.idx=ai;if($('#player').classList.contains('open'))ambStart()}
+      fillVoices();voiceChanged();syncVoiceUI()};
+    pw.appendChild(el)});
+  const w=$('#vAmb');w.innerHTML='';AMB.list.forEach((n,i)=>{const c=document.createElement('div');
+    c.className='chip'+(i===AMB.idx?' on':'');c.textContent='♪ '+n;
+    c.onclick=()=>{AMB.idx=i;AMB.userSet=true;ambStart();syncVoiceUI()};w.appendChild(c)})}
+let vRestartT=null;
+function voiceChanged(){save();vLabels();
+  clearTimeout(vRestartT);
+  vRestartT=setTimeout(()=>{if($('#player').classList.contains('open')&&P.playing){P.dur=estimateDur(P.text);playFrom(P.curChar)}
+    else if($('#player').classList.contains('open')){P.dur=estimateDur(P.text)}},450)}
+$('#pMusic').onclick=()=>{fillVoices();syncVoiceUI();$('#vsheet').classList.add('open')};
+$('#vsheet').onclick=e=>{if(e.target.id==='vsheet')$('#vsheet').classList.remove('open')};
+$('#vVoice').onchange=e=>{S.voice.name=e.target.value;voiceChanged()};
+$('#vEl11Key').oninput=e=>{S.voice.el11key=e.target.value.trim();TTS.ok=true;TTS.fails=0;TTS.elWarned=false;TTS.cache.clear();TTS.order=[];voiceChanged()};
+$('#vEl11Model').onchange=e=>{S.voice.el11model=e.target.value;TTS.cache.clear();TTS.order=[];voiceChanged()};
+$('#vUnsplashKey').oninput=e=>{S.unsplashKey=e.target.value.trim();IMG.cache.clear();save();toast(S.unsplashKey?'Matched photography on ✦':'Using Unsplash photography')};
+$('#vCustomEl').oninput=e=>{S.voice.customEl=S.voice.customEl||{};const id=e.target.value.trim();const pid=personaOf().id;if(id)S.voice.customEl[pid]=id;else delete S.voice.customEl[pid];TTS.cache.clear();TTS.order=[];save()};
+$('#vRate').oninput=e=>{S.voice.rate=+e.target.value;voiceChanged()};
+$('#vPitch').oninput=e=>{S.voice.pitch=+e.target.value;voiceChanged()};
+$('#vVol').oninput=e=>{S.voice.vol=+e.target.value;voiceChanged()};
+$('#vPause').oninput=e=>{S.voice.pause=+e.target.value;voiceChanged()};
+$('#vMore').onclick=()=>{const a=$('#vAdvanced');const o=a.style.display==='none';a.style.display=o?'block':'none';$('#vMore').textContent=o?'⚙ Fewer settings ▴':'⚙ Fine-tune voice ▾'};
+$('#vPreview').onclick=()=>{$('#vPreview').textContent='✦ one moment…';
+  speakText('Tonight, my love, the stars lean a little closer, just to listen to you.')
+  .then(()=>{$('#vPreview').textContent='▶ Preview voice'})};
+
+/* ============ ambient audio ============ */
+const AMB={list:['Cosmic Drift','Deep Space','Starlight','Hideaway','Off'],idx:0,ctx:null,nodes:[]};
+function ambStop(){AMB.nodes.forEach(n=>{try{n.stop?n.stop():n.disconnect()}catch(e){}});AMB.nodes=[]}
+function ambStart(){ambStop();const name=AMB.list[AMB.idx];if(name==='Off')return;
+  if(!AMB.ctx)AMB.ctx=new(window.AudioContext||window.webkitAudioContext)();const ctx=AMB.ctx;ctx.resume();
+  const g=ctx.createGain();g.gain.value=.06;g.connect(ctx.destination);AMB.master=g;
+  const noise=ctx.createBufferSource();const buf=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate);
+  const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  noise.buffer=buf;noise.loop=true;
+  const f=ctx.createBiquadFilter();f.type='lowpass';
+  const ng=ctx.createGain();noise.connect(f);f.connect(ng);ng.connect(g);
+  const o1=ctx.createOscillator(),o2=ctx.createOscillator(),og=ctx.createGain();
+  o1.connect(og);o2.connect(og);og.connect(g);
+  if(name==='Cosmic Drift'){f.frequency.value=380;ng.gain.value=.5;o1.type='sine';o1.frequency.value=110;o2.type='sine';o2.frequency.value=110.7;og.gain.value=.25}
+  else if(name==='Deep Space'){f.frequency.value=180;ng.gain.value=.6;o1.type='sine';o1.frequency.value=55;o2.type='sine';o2.frequency.value=57;og.gain.value=.4}
+  else if(name==='Hideaway'){f.frequency.value=500;ng.gain.value=.25;o1.type='sine';o1.frequency.value=220;o2.type='sine';o2.frequency.value=329.63;og.gain.value=.16}
+  else{f.type='bandpass';f.frequency.value=1400;ng.gain.value=.25;o1.type='triangle';o1.frequency.value=523.25;o2.type='triangle';o2.frequency.value=659.25;og.gain.value=.05}
+  const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.08;lg.gain.value=.03;
+  lfo.connect(lg);lg.connect(g.gain);
+  noise.start();o1.start();o2.start();lfo.start();
+  AMB.nodes=[noise,o1,o2,lfo,g,f,ng,og,lg]}
+/* duck the music bed under the narrator's voice, lift it back in the pauses */
+function duck(on){if(AMB.ctx&&AMB.master){const t=AMB.ctx.currentTime;try{AMB.master.gain.cancelScheduledValues(t);AMB.master.gain.linearRampToValueAtTime(on?.02:.06,t+.45)}catch(e){}}}
+/* a soft arrival / farewell chime */
+function chime(kind){try{if(!AMB.ctx)AMB.ctx=new(window.AudioContext||window.webkitAudioContext)();const ctx=AMB.ctx;ctx.resume();
+  const notes=kind==='end'?[659.25,523.25,392]:[392,523.25,659.25,783.99];
+  const g=ctx.createGain();g.gain.value=.9;g.connect(ctx.destination);
+  notes.forEach((fr,i)=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=fr;const ng=ctx.createGain();o.connect(ng);ng.connect(g);
+    const t0=ctx.currentTime+i*.12;ng.gain.setValueAtTime(.0001,t0);ng.gain.exponentialRampToValueAtTime(.08,t0+.04);ng.gain.exponentialRampToValueAtTime(.0001,t0+.95);o.start(t0);o.stop(t0+1.1);});}catch(e){}}
+$('#pAmb').onclick=()=>{AMB.idx=(AMB.idx+1)%AMB.list.length;AMB.userSet=true;ambStart();toast('♪ '+AMB.list[AMB.idx])};
+
+/* ============ photography — real, high-resolution images (Unsplash) ============
+   The painted space-art underneath is the instant placeholder while the photo loads
+   (and the graceful offline fallback). */
+const SCENE_Q={ocean:'calm ocean sunrise horizon',ridge:'misty mountain ridge dawn',garden:'lush green garden sunlight',
+ window:'cozy window morning light',city:'city skyline dusk golden',rails:'train window countryside landscape',
+ spiral:'milky way stars night sky',aurora:'aurora northern lights lake',planet:'full moon night landscape'};
+function applyDim(ax,W,H){
+  /* unified Stellar colour grade so every photo feels part of one dreamy world */
+  ax.save();ax.globalCompositeOperation='soft-light';ax.fillStyle='rgba(123,92,255,.26)';ax.fillRect(0,0,W,H);
+  ax.globalCompositeOperation='overlay';ax.fillStyle='rgba(224,92,255,.08)';ax.fillRect(0,0,W,H);ax.restore();
+  const dim=ax.createLinearGradient(0,0,0,H);
+  dim.addColorStop(0,'rgba(2,2,10,.40)');dim.addColorStop(.35,'rgba(2,2,10,.06)');dim.addColorStop(1,'rgba(2,2,10,.34)');
+  ax.fillStyle=dim;ax.fillRect(0,0,W,H)}
+/* turn the spoken words into a concise photo search so the picture matches the scene */
+const PHOTO_KW=[['yacht','luxury yacht ocean'],['lake','still mountain lake'],['sea|ocean|tide|coast|shore','calm ocean sunrise'],
+ ['alpine|mountain|peak|ridge','mountain peaks dawn'],['valley','green valley mist'],['trail|hike|hiking','mountain trail morning'],
+ ['garden','blooming garden light'],['kitchen|coffee|espresso|mug|roast','cozy morning coffee window'],
+ ['penthouse|terrace|balcony','terrace city sunset view'],['boardroom|office|meeting|keynote|stage','modern architecture light'],
+ ['bank|money|wealth|fortune','elegant luxury interior'],['city|skyline','city skyline dusk'],['train|railway','train window countryside'],
+ ['passport|ticket|travel|journey|flight','travel landscape horizon'],['gallery|canvas|paint|studio|art','artist studio sunlight'],
+ ['swim','calm water first light'],['snow|ski|alps','snowy alps mountains'],['rain','rain on window mood'],
+ ['galaxy|milky|stars|cosmos|universe','milky way night sky'],['moon','full moon night'],['aurora|northern lights','aurora northern lights'],
+ ['forest|woods|trees','misty forest light'],['beach','serene beach sunrise'],['home|house','warm serene home light']];
+function photoQuery(txt,type){for(const[re,q]of PHOTO_KW){if(new RegExp('\\b(?:'+re+')','i').test(txt||''))return q}
+  return SCENE_Q[type]||'serene landscape golden hour'}
+/* image sources: Unsplash search (if a key is set, matched to the scene) → Unsplash photos via Picsum (keyless) */
+const IMG={cache:new Map(),credit:''};
+function picsumUrl(sd,cw,ch){return 'https://picsum.photos/seed/stellar'+sd+'/'+Math.min(1280,cw|0||1080)+'/'+Math.min(1600,ch|0||1440)}
+function unsplashSearch(q,seed){
+  if(!S.unsplashKey)return Promise.resolve(null);
+  const ck='u|'+q;
+  const choose=list=>{if(!list||!list.length)return null;const r=list[seed%list.length];
+    try{if(r.dl)fetch(r.dl+'&client_id='+S.unsplashKey).catch(()=>{})}catch(e){}
+    if(r.name)IMG.credit=r.name;return r.url};
+  if(IMG.cache.has(ck))return Promise.resolve(choose(IMG.cache.get(ck)));
+  return fetch('https://api.unsplash.com/search/photos?per_page=12&orientation=portrait&content_filter=high&query='+encodeURIComponent(q),
+    {headers:{'Authorization':'Client-ID '+S.unsplashKey}})
+   .then(r=>r.ok?r.json():null)
+   .then(j=>{const list=((j&&j.results)||[]).map(p=>({url:p.urls&&(p.urls.raw?p.urls.raw+'&w=1280&q=80&fit=crop':p.urls.regular),name:p.user&&p.user.name,dl:p.links&&p.links.download_location})).filter(o=>o.url);
+     IMG.cache.set(ck,list);return choose(list)})
+   .catch(()=>null)}
+function photoInto(ax,W,H,type,seed,txt){
+  const cw=ax.canvas.width,ch=ax.canvas.height;
+  const paint=img=>{const s=Math.max(cw/img.width,ch/img.height);
+    ax.drawImage(img,(cw-img.width*s)/2,(ch-img.height*s)/2,img.width*s,img.height*s);applyDim(ax,cw,ch)};
+  const load=(url,onFail)=>{if(!url){onFail&&onFail();return}const img=new Image();img.onload=()=>paint(img);img.onerror=onFail||null;img.src=url};
+  const sd=seed%99991,fb=()=>load(picsumUrl(sd,cw,ch));
+  if(S.unsplashKey)unsplashSearch(photoQuery(txt,type),sd).then(u=>u?load(u,fb):fb());
+  else fb();}
+
+/* ============ scene canvas (5 views per story) ============ */
+const SCENE={raf:null,views:[],cur:0,prev:null,fade:1};
+function buildView(st,type,i,W,H){const c=document.createElement('canvas');c.width=W;c.height=H;
+  const ax=c.getContext('2d');drawArt(ax,W,H,st,type,i*131);
+  applyDim(ax,W,H);
+  const seg=Math.ceil(st.text.length/5);
+  photoInto(ax,W,H,type,st.seed+i*97,st.text.slice(i*seg,(i+1)*seg));
+  return c}
+function setView(i){if(i===SCENE.cur||!SCENE.views[i])return;
+  SCENE.prev=SCENE.views[SCENE.cur];SCENE.cur=i;SCENE.fade=0}
+function startScene(st){const c=$('#scene'),x=c.getContext('2d');
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  c.width=(c.offsetWidth||390)*dpr;c.height=(c.offsetHeight||420)*dpr;
+  const W=c.width,H=c.height,R=mulberry32(st.seed^0x5f3);
+  SCENE.views=P.viewTypes.map((t,i)=>buildView(st,t,i,W,H));
+  SCENE.cur=0;SCENE.prev=null;SCENE.fade=1;
+  const mist=Array.from({length:3},()=>({x:R()*W,y:R()*H,r:150+R()*220,h:st.hues[Math.floor(R()*2)],dx:(R()-.5)*.15,dy:(R()-.5)*.1,a:.06+R()*.07}));
+  const stars=Array.from({length:110},()=>({x:R()*W,y:R()*H,r:R()*1.4+.2,p:R()*7,s:.3+R()*.8,v:.015+R()*.05}));
+  let shoot=null,last=0;
+  cancelAnimationFrame(SCENE.raf);
+  (function loop(t){SCENE.raf=requestAnimationFrame(loop);
+    const _z=1.06+.04*Math.sin(t/8000),_pw=W*_z,_ph=H*_z,_ox=(W-_pw)/2+Math.sin(t/12000)*W*.02,_oy=(H-_ph)/2+Math.cos(t/14000)*H*.02;
+    if(SCENE.fade<1&&SCENE.prev){x.globalAlpha=1;x.drawImage(SCENE.prev,_ox,_oy,_pw,_ph);
+      SCENE.fade=Math.min(1,SCENE.fade+.025);
+      x.globalAlpha=SCENE.fade;x.drawImage(SCENE.views[SCENE.cur],_ox,_oy,_pw,_ph);x.globalAlpha=1;}
+    else x.drawImage(SCENE.views[SCENE.cur],_ox,_oy,_pw,_ph);
+    for(const b of mist){b.x+=b.dx;b.y+=b.dy;
+      if(b.x<-b.r)b.x=W+b.r;if(b.x>W+b.r)b.x=-b.r;if(b.y<-b.r)b.y=H+b.r;if(b.y>H+b.r)b.y=-b.r;
+      const gr=x.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
+      gr.addColorStop(0,`hsla(${b.h},80%,55%,${b.a})`);gr.addColorStop(1,'transparent');
+      x.fillStyle=gr;x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fill();}
+    for(const s of stars){s.y+=s.v;if(s.y>H)s.y=0;
+      x.globalAlpha=.25+.55*Math.abs(Math.sin(t/1200*s.s+s.p));
+      x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();}
+    x.globalAlpha=1;
+    if(!shoot&&t-last>6000&&Math.random()<.008){shoot={x:Math.random()*W*.7,y:Math.random()*H*.3,l:0};last=t}
+    if(shoot){shoot.l+=14;const{x:sx,y:sy,l}=shoot;
+      x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=1.4;
+      x.beginPath();x.moveTo(sx+l-40,sy+l*.5-20);x.lineTo(sx+l,sy+l*.5);x.stroke();
+      if(l>260)shoot=null;}
+  })(0)}
+
+/* ============ player (sentence-queue narration with pauses) ============ */
+const P={story:null,text:'',phrases:[],sent:[],total:1,curChar:0,dur:1,playing:false,done:false,timer:null,pauseTimer:null,token:0,seed:0,words:null,_wi:0,_lastWord:null};
+function splitSents(text){const re=/[^.!?…]+[.!?…]+[”’"']?\s*/g;let m,out=[];
+  while((m=re.exec(text)))out.push({text:m[0],start:m.index});
+  if(!out.length)out.push({text,start:0});
+  return out}
+/* group sentences into ~flowing units (up to ~260 chars) so the narrator reads with
+   natural, unbroken prosody instead of one choppy clip per sentence */
+function splitUnits(text){const sents=splitSents(text);const out=[];let cur='',start=0;
+  for(const sn of sents){if(!cur){cur=sn.text;start=sn.start;}
+    else if((cur.length+sn.text.length)<=260)cur+=sn.text;
+    else{out.push({text:cur,start});cur=sn.text;start=sn.start;}}
+  if(cur.trim())out.push({text:cur,start});
+  if(!out.length)out.push({text,start:0});
+  return out;}
+function splitPhrases(text){const out=[];
+  const push=(txt,start)=>{txt=txt.trim();if(!txt)return;
+    /* hard-wrap anything still too long at word boundaries — no caption may ever be cut off */
+    while(txt.length>100){let cut=txt.lastIndexOf(' ',88);if(cut<40)cut=txt.indexOf(' ',88);if(cut<0)break;
+      out.push({text:txt.slice(0,cut).trim()+'…',start});start+=cut+1;txt=txt.slice(cut+1)}
+    if(txt)out.push({text:txt,start})};
+  for(const s of splitSents(text)){const t=s.text.trimEnd();
+    if(t.length<=76){push(t,s.start);continue}
+    const breaks=[...t.matchAll(/,\s+|—\s*/g)].map(b=>b.index+b[0].length);
+    let cur=0;
+    for(const b of breaks){if(b-cur>52){push(t.slice(cur,b),s.start+cur);cur=b}}
+    push(t.slice(cur),s.start+cur)}
+  return out}
+function P0(){return S.voice.pause||0}
+function charToTime(c){return c/cps()+P0()*sentIndexAt(c)}
+function timeToChar(t){for(let i=P.sent.length-1;i>=0;i--){
+    if(P.sent[i].start/cps()+P0()*i<=t)return Math.max(0,Math.min(P.total-1,Math.round((t-P0()*i)*cps())))}
+  return 0}
+function sentIndexAt(c){let i=0;while(i<P.sent.length-1&&P.sent[i+1].start<=c)i++;return i}
+function updateSegs(){const seg=P.total/5;
+  document.querySelectorAll('#segBar .seg i').forEach((el,i)=>{
+    el.style.width=Math.max(0,Math.min(100,(P.curChar-i*seg)/seg*100))+'%'});
+  setView(Math.min(4,Math.floor(P.curChar/P.total*5)))}
+function openPlayer(st){P.story=st;st.fresh=false;save();
+  P.fbShown=false;
+  P.text=st.text;P.total=st.text.length;
+  P.seed=h32((st.title||'')+'|'+st.text.slice(0,40)); /* shuffles the tone palette per story */
+  P.phrases=splitPhrases(st.text);P.sent=splitUnits(st.text);
+  P.viewTypes=computeViews(st);
+  P.dur=estimateDur(st.text);P.curChar=0;P.done=false;
+  document.querySelectorAll('#segBar .seg i').forEach(el=>el.style.width='0%');
+  $('#pTitle').textContent=st.title+(S.profile.name?' · for '+S.profile.name+' ♥':' · with love ♥');
+  {const pc=$('#photoCredit');if(pc)pc.textContent=S.unsplashKey?('Photography'+(IMG.credit?' · '+IMG.credit:'')+' · Unsplash'):'';}
+  $('#pLike').innerHTML=heartSVG(st.liked);$('#pLike').classList.toggle('on',st.liked);
+  renderSpark(st);
+  buildCaptions();capAt(0);
+  $('#player').classList.add('open');{const _pm=$('#pMore');if(_pm)_pm.classList.remove('open');}startScene(st);
+  if(!AMB.userSet){const ai=AMB.list.indexOf(personaOf().amb);if(ai>=0)AMB.idx=ai}
+  ambStart();chime('open');buzz(12);
+  setTimeout(()=>playFrom(0),350)}
+function buildCaptions(){const el=$('#capText');if(!el)return;const t=P.text||'';
+  const re=/\S+/g;let m,last=0,html='';const starts=[];
+  while((m=re.exec(t))){html+=esc(t.slice(last,m.index))+'<span class="w">'+esc(m[0])+'</span>';starts.push(m.index);last=m.index+m[0].length;}
+  html+=esc(t.slice(last));el.innerHTML=html;
+  const nodes=el.getElementsByClassName('w');
+  P.words=starts.map((sv,k)=>({s:sv,el:nodes[k]}));P._wi=0;P._lastWord=null;}
+/* word-by-word highlight, advanced by real playback time (works even where onboundary doesn't) */
+function capAt(char){const W=P.words;if(!W||!W.length)return;
+  if(P._wi>0&&W[P._wi-1]&&W[P._wi-1].s>char){for(const w of W)w.el.classList.remove('on','cur');P._wi=0;P._lastWord=null;}
+  while(P._wi<W.length&&W[P._wi].s<=char){W[P._wi].el.classList.add('on');P._wi++;}
+  const cur=W[Math.max(0,P._wi-1)];
+  if(cur&&cur.el!==P._lastWord){if(P._lastWord&&P._lastWord.classList)P._lastWord.classList.remove('cur');
+    cur.el.classList.add('cur');P._lastWord=cur.el;
+    const ct=$('#captions');if(ct&&ct.scrollTo)ct.scrollTo({top:Math.max(0,cur.el.offsetTop-ct.clientHeight*0.42),behavior:'smooth'});}}
+let capRAF=0;const _now=()=>(window.performance&&performance.now?performance.now():Date.now());
+function stopCap(){if(capRAF)cancelAnimationFrame(capRAF);capRAF=0;}
+function runCapAudio(a,sn,tok,al){stopCap();
+  (function loop(){if(tok!==P.token)return;let ci=0;
+    if(al&&al.n){const t=a.currentTime;let k=al._last||0;while(k<al.n-1&&al.starts[k+1]<=t)k++;while(k>0&&al.starts[k]>t)k--;al._last=k;ci=Math.max(0,k-al.prefix);}
+    else if(a.duration&&isFinite(a.duration)&&a.duration>0)ci=Math.floor(a.currentTime/a.duration*sn.text.length);
+    P.curChar=sn.start+Math.min(sn.text.length-1,ci);capAt(P.curChar);
+    capRAF=requestAnimationFrame(loop);})();}
+function runCapSpeech(sn,tok,off){off=off||0;stopCap();const t0=_now();const span=Math.max(1,sn.text.length-off);
+  const estMs=Math.max(1200,(span/Math.max(6,cps()*0.8))*1000);
+  (function loop(){if(tok!==P.token)return;const pr=Math.min(1,(_now()-t0)/estMs);
+    P.curChar=sn.start+off+Math.min(span-1,Math.floor(pr*span));capAt(P.curChar);
+    capRAF=requestAnimationFrame(loop);})();}
+let curAudio=null;
+function stopSpeech(){P.token++;clearTimeout(P.pauseTimer);speechSynthesis.cancel();
+  if(curAudio){curAudio.onended=curAudio.ontimeupdate=curAudio.onerror=null;curAudio.pause();curAudio=null}
+  narStatus('');duck(false);stopCap()}
+function narStatus(msg){const el=$('#narStatus');if(el){el.textContent=msg;el.style.display=msg?'block':'none'}}
+function finishStory(){P.playing=false;P.done=true;P.curChar=P.total;stopCap();chime('end');duck(false);
+  /* let the last spoken words linger before the sign-off appears */
+  setTimeout(()=>{if($('#player').classList.contains('open'))$('#capText').textContent='Written for you, with love ♥'},1500);
+  heartBurst(null);
+  setPlay(false);$('#pFill').style.width='100%';
+  document.querySelectorAll('#segBar .seg i').forEach(el=>el.style.width='100%');
+  $('#tElapsed').textContent=fmt(P.dur);$('#tRemain').textContent='-00:00';
+  if(!P.fbShown){P.fbShown=true;setTimeout(()=>{if($('#player').classList.contains('open'))openFeedback()},2800)}}
+async function speakSent(i,fromChar,tok){
+  if(tok!==P.token)return;
+  if(i>=P.sent.length){finishStory();return}
+  const sn=P.sent[i];const off=Math.max(0,fromChar-sn.start);
+  capAt(Math.max(fromChar,sn.start));
+  const posOf=n=>n===0?'open':n>=P.sent.length-1?'close':'mid';
+  if(!personaOf().robot&&TTS.ok&&useEl()){
+    /* keep the next lines warming up while this one plays (with their own tone index) */
+    for(let k=1;k<=2;k++)if(P.sent[i+k])ttsFetch(P.sent[i+k].text,posOf(i+k),i+k);
+    if(!TTS.cache.has(ttsKey(sn.text.trim())+'|'+posOf(i)+'|'+i)){const p=personaOf();
+      narStatus('✦ '+p.name+' is finding '+(p.gender==='M'?'his':'her')+' voice for you, with love…')}
+    const src=await ttsFetch(sn.text,posOf(i),i);
+    if(tok!==P.token)return;
+    narStatus('');
+    if(src){playClip(src,sn,off,i,tok);return}
+    TTS.fails++;if(TTS.fails>2){TTS.ok=false;toast('☁ Cloud narrator unreachable — using your device voice for now')}}
+  speakLocal(sn,off,i,tok)}
+function playClip(src,sn,off,i,tok){
+  const a=new Audio(src);curAudio=a;const j=h32(sn.text);
+  a.volume=S.voice.vol;
+  a.playbackRate=S.voice.rate*(.94+(j%13)/100); /* every line breathes at its own pace */
+  const al=TTS.align&&TTS.align.get(src);if(al)al._last=0;
+  if(off>0)a.onloadedmetadata=()=>{
+    if(al&&al.n)a.currentTime=al.starts[Math.max(0,Math.min(al.n-1,off+al.prefix))]||0;
+    else if(a.duration&&isFinite(a.duration))a.currentTime=a.duration*off/sn.text.length};
+  a.onended=()=>{if(tok!==P.token)return;stopCap();P.curChar=sn.start+sn.text.length;capAt(P.curChar);
+    P.pauseTimer=setTimeout(()=>speakSent(i+1,P.sent[i+1]?P.sent[i+1].start:P.total,tok),P0()*1000*(.7+(j%60)/100))};
+  a.onerror=()=>{if(tok!==P.token)return;stopCap();speakLocal(sn,off,i,tok)};
+  runCapAudio(a,sn,tok,al);
+  a.play().catch(()=>{if(tok===P.token)speakLocal(sn,off,i,tok)})}
+function speakLocal(sn,off,i,tok){
+  const u=new SpeechSynthesisUtterance(sn.text.slice(off));
+  const v=getVoice();if(v)u.voice=v;const j=h32(sn.text);
+  /* humanise the fallback too: each sentence gets its own subtle pace & pitch */
+  const base=personaOf().robot?S.voice.rate:Math.min(1,S.voice.rate*.88);
+  u.rate=base*(personaOf().robot?1:(.93+(j%11)/100));
+  u.pitch=S.voice.pitch*(personaOf().robot?1:(.96+((j>>3)%9)/100));
+  u.volume=S.voice.vol;
+  u.onend=()=>{if(tok!==P.token)return;stopCap();
+    P.curChar=sn.start+sn.text.length;capAt(P.curChar);
+    P.pauseTimer=setTimeout(()=>speakSent(i+1,P.sent[i+1]?P.sent[i+1].start:P.total,tok),P0()*1000*(.7+(j%60)/100))};
+  speechSynthesis.speak(u);runCapSpeech(sn,tok,off);}
+function playFrom(char){if(!('speechSynthesis'in window)){toast('Voice not supported in this browser');return}
+  stopSpeech();const tok=P.token;
+  char=Math.max(0,Math.min(char,P.total-1));
+  P.curChar=char;P.done=false;P.playing=true;setPlay(true);duck(true);
+  speakSent(sentIndexAt(char),char,tok);
+  clearInterval(P.timer);P.timer=setInterval(()=>{if(!P.playing)return;
+    const el2=Math.min(P.dur,charToTime(P.curChar));
+    $('#pFill').style.width=(el2/P.dur*100)+'%';updateSegs();
+    $('#tElapsed').textContent=fmt(el2);$('#tRemain').textContent='-'+fmt(Math.max(0,P.dur-el2))},250)}
+$('#bigplay').onclick=()=>{buzz(8);
+  if(P.playing){stopSpeech();P.playing=false;setPlay(false)}
+  else playFrom(P.done?0:P.curChar)};
+$('#pRew').onclick=()=>seek(-15);$('#pFwd').onclick=()=>seek(15);
+function seek(ds){playFrom(timeToChar(Math.max(0,Math.min(P.dur-1,charToTime(P.curChar)+ds))))}
+$('#pBar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();
+  playFrom(Math.floor((e.clientX-r.left)/r.width*P.total))};
+$('#pBack').onclick=()=>{stopSpeech();clearInterval(P.timer);ambStop();
+  cancelAnimationFrame(SCENE.raf);$('#player').classList.remove('open');renderHome()};
+$('#pLike').onclick=e=>{P.story.liked=!P.story.liked;save();buzz(14);
+  if(P.story.liked)heartBurst(e);
+  $('#pLike').innerHTML=heartSVG(P.story.liked);$('#pLike').classList.toggle('on',P.story.liked)};
+$('#readFull').onclick=()=>sheet(P.story.title,P.story.text);
+$('#pShare').onclick=()=>shareStoryCard(P.story);
+$('#pMoreBtn').onclick=()=>{buzz(8);$('#pMore').classList.toggle('open')};
+$('#pMoreHandle').onclick=()=>{buzz(8);$('#pMore').classList.remove('open')};
+$('#pMoreClose').onclick=e=>{e.stopPropagation();buzz(8);$('#pMore').classList.remove('open')};
+
+/* ============ post-story feedback — the app listens & adapts ============ */
+const FB_CHIPS=[
+ {id:'more', lbl:'💖 More like this'},
+ {id:'shorter',lbl:'✂️ Shorter'},
+ {id:'longer', lbl:'📜 Longer'},
+ {id:'setting',lbl:'🏞️ New setting'}];
+let fbSel=new Set();
+function renderFbChips(){const w=$('#fbChips');w.innerHTML='';fbSel.clear();
+  FB_CHIPS.forEach(c=>{const el=document.createElement('div');el.className='chip';el.textContent=c.lbl;
+    el.onclick=()=>{fbSel.has(c.id)?fbSel.delete(c.id):fbSel.add(c.id);el.classList.toggle('sel')};
+    w.appendChild(el)})}
+function openFeedback(){renderFbChips();$('#fbText').value='';$('#fbsheet').classList.add('open')}
+function closeFeedback(){$('#fbsheet').classList.remove('open')}
+/* let the user judge each surprising new possibility — good or bad — and learn from it */
+function renderSpark(st){const el=$('#sparkRate');if(!el)return;
+  {const mb=$('#pMoreBtn');if(mb)mb.classList.toggle('hasnew',!!(st&&st.spark&&!st.sparkRated));}
+  if(!st||!st.spark){el.style.display='none';el.innerHTML='';return;}
+  el.style.display='block';
+  if(st.sparkRated){
+    el.innerHTML='<div style="font-size:11.5px;color:var(--ink-dim);font-style:italic;text-align:center">✨ '+(st.sparkRated==='yes'?'More surprising futures like that, coming up ♥':'Noted — fewer surprises like that ♥')+'</div>';
+    return;}
+  el.innerHTML='<div style="background:var(--card);border:1px solid var(--card-br);border-radius:16px;padding:11px 13px">'
+   +'<div style="font-size:12.5px;line-height:1.4;margin-bottom:9px">✨ This story opened a <b>new possibility</b> you didn’t ask for. Want more like this?</div>'
+   +'<div style="display:flex;gap:8px">'
+   +'<button id="sparkYes" style="flex:1;background:linear-gradient(135deg,var(--neb1),var(--neb2));border:none;color:#fff;border-radius:12px;padding:9px;font-size:13px;cursor:pointer">💛 Love it</button>'
+   +'<button id="sparkNo" style="flex:1;background:none;border:1px solid var(--card-br);color:var(--ink-dim);border-radius:12px;padding:9px;font-size:13px;cursor:pointer">🙅 Not for me</button>'
+   +'</div></div>';
+  $('#sparkYes').onclick=()=>rateSpark(st,'yes');
+  $('#sparkNo').onclick=()=>rateSpark(st,'no');
+}
+function rateSpark(st,v){st.sparkRated=v;buzz(14);
+  S.pref.sparkYes=S.pref.sparkYes||[];S.pref.sparkNo=S.pref.sparkNo||[];
+  if(typeof S.pref.novelty!=='number')S.pref.novelty=.65;
+  if(v==='yes'){if(!S.pref.sparkYes.includes(st.spark))S.pref.sparkYes.push(st.spark);
+    S.pref.novelty=Math.min(.9,S.pref.novelty+.08);heartBurst(null);toast('More surprising futures, coming up ✨');}
+  else{if(!S.pref.sparkNo.includes(st.spark))S.pref.sparkNo.push(st.spark);
+    S.pref.novelty=Math.max(.2,S.pref.novelty-.1);toast('Noted — fewer of those ♥');}
+  S.pref.sparkYes=S.pref.sparkYes.slice(-40);S.pref.sparkNo=S.pref.sparkNo.slice(-80);
+  save();renderSpark(st);}
+$('#fbsheet').onclick=e=>{if(e.target.id==='fbsheet')closeFeedback()};
+$('#fbSkip').onclick=closeFeedback;
+$('#pFb').onclick=openFeedback;
+/* parse free-text suggestions + chips → concrete changes */
+function applyFeedback(){
+  const t=$('#fbText').value.trim().toLowerCase();const acts=[];let wantVoice=false;
+  const bump=(d,msg)=>{S.pref.len=Math.max(.5,Math.min(1.8,(S.pref.len||1)+d));acts.push(msg)};
+  if(fbSel.has('shorter')||/\b(shorter|too long)\b/.test(t))bump(-.2,'stories will run shorter');
+  if(fbSel.has('longer')||/\b(longer|too short)\b/.test(t))bump(.2,'stories will run longer');
+  if(fbSel.has('more')&&P.story){S.pref.boost[P.story.theme]=(S.pref.boost[P.story.theme]||0)+1.5;
+    acts.push(`more ${THEMES[P.story.theme]?.label||P.story.theme} stories coming`)}
+  /* voice wishes */
+  if(/\bslower\b/.test(t)){S.voice.rate=Math.max(.6,+(S.voice.rate-.06).toFixed(2));acts.push('narration slowed')}
+  if(/\bfaster\b/.test(t)){S.voice.rate=Math.min(1.4,+(S.voice.rate+.06).toFixed(2));acts.push('narration sped up')}
+  if(/\b(deeper|lower)\b.*\bvoice\b|\bvoice\b.*\b(deeper|lower)\b/.test(t)){S.voice.pitch=Math.max(.5,+(S.voice.pitch-.1).toFixed(2));acts.push('voice deepened')}
+  if(/robot|computer voice|orbit/.test(t)){S.voice.persona='orbit';S.voice.name='';acts.push('ORBIT-7 will narrate')}
+  else if(/male voice|man'?s voice|\bmale\b/.test(t)){S.voice.persona='orion';S.voice.name='';acts.push('Orion will narrate')}
+  else if(/female voice|woman'?s voice/.test(t)){S.voice.persona='luna';S.voice.name='';acts.push('Luna will narrate')}
+  if(fbSel.has('voice'))wantVoice=true;
+  /* theme wishes: "more love", "add health"… */
+  Object.keys(THEMES).forEach(k=>{
+    if(new RegExp('\\b(more|add|include)\\b[^.,!]*\\b'+k+'\\b').test(t)){
+      if(!S.themes.includes(k))S.themes.push(k);
+      S.pref.boost[k]=(S.pref.boost[k]||0)+1;acts.push(`more ${THEMES[k].label.toLowerCase()} woven in`)}});
+  /* exclusions: "never mention X", "no X", "without X", "remove X", "less X" */
+  for(const m of t.matchAll(/(?:never (?:mention|include)|don'?t (?:mention|include)|no more|without|remove|less|stop mentioning)\s+(?:the\s|my\s|any\s)?([a-zà-ö][\wà-ö -]{2,24}?)(?=[,.!;]|$| and | or | please)/g)){
+    const tag=m[1].trim();
+    if(tag&&!/story|stories|voice|of it/.test(tag)&&!S.never.includes(tag)){S.never.push(tag);acts.push(`will never include “${tag}”`)}}
+  /* inclusions: "more X" (non-theme) → lifestyle so the composer weaves it in */
+  for(const m of t.matchAll(/more (?:about |of )?(?:the\s|my\s)?([a-zà-ö][\wà-ö -]{2,24}?)(?=[,.!;]|$| and | please)/g)){
+    const tag=m[1].trim();
+    if(tag&&!Object.keys(THEMES).some(k=>tag.includes(k))&&!/story|stories|like this|voice|pause|^(of\s)?(it|that|them|this)$/.test(tag)&&!S.lifestyle.includes(tag)){
+      S.lifestyle.push(tag);acts.push(`more “${tag}” in your futures`)}}
+  if(t&&!acts.length)acts.push('noted — your next stories will reflect it');
+  if(t)S.pref.fb.push({date:todayStr(),text:t});S.pref.fb=S.pref.fb.slice(-30);
+  save();return{acts,wantVoice}}
+$('#fbApply').onclick=()=>{const{acts,wantVoice}=applyFeedback();closeFeedback();
+  if(acts.length){heartBurst(null);toast('✦ '+acts[0]+(acts.length>1?` +${acts.length-1} more`:''))}
+  if(wantVoice){fillVoices();syncVoiceUI();$('#vsheet').classList.add('open')}};
+$('#fbRewrite').onclick=()=>{const{acts}=applyFeedback();const wantSetting=fbSel.has('setting');
+  closeFeedback();stopSpeech();clearInterval(P.timer);
+  const theme=fbSel.has('more')&&P.story?P.story.theme:null;
+  let st=genStory(S.profile.goal||null,theme);
+  if(wantSetting&&P.story){let tries=0;while(st.text.slice(0,120)===P.story.text.slice(0,120)&&tries++<4)st=genStory(S.profile.goal||null,theme)}
+  S.stories.unshift(st);S.stories=S.stories.slice(0,60);save();
+  if(acts.length)toast('✦ '+acts[0]);
+  openPlayer(st)};
+
+/* ============ affirmations ============ */
+function affPool(){const out=[];
+  for(const k of themePool()){const T=THEMES[k];
+    out.push({t:`I trust my inner genius to turn every complex challenge into a ${k==='wealth'?'lucrative':'luminous'} opportunity.`,s:T.sub});
+    out.push({t:`Every day, ${T.label.toLowerCase()} moves toward me as naturally as light crosses space.`,s:T.sub});
+    out.push({t:`I am already the person who lives ${T.ach[0].toLowerCase()}.`,s:T.sub});}
+  if(S.profile.goal)out.push({t:`“${S.profile.goal}” is not a wish — it is a memory arriving early.`,s:'MY FUTURE REMEMBERS ME'});
+  out.push({t:'I orbit my purpose with quiet, unstoppable gravity.',s:'I AM MY OWN NORTH STAR'});
+  return out}
+let affLiked=false;
+function renderAff(){const pool=affPool();const a=pool[S.affIdx%pool.length];
+  $('#deck').innerHTML=`<div class="acard back2"></div><div class="acard back1"></div>
+  <div class="acard top"><div class="acorner">
+  <button class="roundbtn ${affLiked?'on':''}" id="affLike">${affLiked?'♥':'♡'}</button>
+  <button class="roundbtn" id="affShare2">↗</button></div>
+  <div class="atext">${esc(a.t)}</div><div class="asub">${a.s}</div></div>`;
+  $('#affLike').onclick=e=>{affLiked=!affLiked;if(affLiked)heartBurst(e);renderAff()};
+  $('#affShare2').onclick=()=>shareText(a.t)}
+$('#affNext').onclick=()=>{S.affIdx++;affLiked=false;save();renderAff()};
+$('#affSpeak').onclick=()=>{const pool=affPool();speakText(pool[S.affIdx%pool.length].t)};
+$('#affShare').onclick=()=>{const pool=affPool();shareText(pool[S.affIdx%pool.length].t)};
+
+/* ============ gratitude ============ */
+function renderGrat(){$('#streakN').textContent=S.streak;
+  $('#gratList').innerHTML=S.gratitude.map(g=>`<div class="gentry"><div class="gd">${g.date}</div><p>${esc(g.text)}</p></div>`).join('')}
+$('#gratSave').onclick=()=>{const v=$('#gratInput').value.trim();if(!v){toast('Write something small — it counts ✦');return}
+  const t=todayStr();
+  if(S.lastGrat!==t){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+    S.streak=(S.lastGrat===y)?S.streak+1:1;S.lastGrat=t}
+  S.gratitude.unshift({date:t,text:v});S.gratitude=S.gratitude.slice(0,60);
+  $('#gratInput').value='';save();renderGrat();heartBurst(null);toast('Saved among the stars, with love ♥')};
+
+/* ============ profile ============ */
+const FIELDS=[['name','Name'],['age','Age'],['city','City'],['country','Country'],['career','Career'],['goal','Goal'],['mood','Mood']];
+function renderProfile(){
+  $('#pfName').textContent=S.profile.name||'Traveler';
+  $('#pfAvatar').textContent=(S.profile.name||'S')[0].toUpperCase();
+  $('#aboutCard').innerHTML=FIELDS.map(([k,l])=>`<div class="prow" data-k="${k}"><span class="k">${l}</span>
+    <span class="v ${S.profile[k]?'':'empty'}">${esc(S.profile[k]||'add')}</span></div>`).join('');
+  document.querySelectorAll('#aboutCard .prow').forEach(r=>r.onclick=()=>{const k=r.dataset.k;
+    ask('Edit '+k,[{ph:k,val:S.profile[k]}],v=>{S.profile[k]=v[0];save();renderProfile()})});
+  $('#peopleCard').innerHTML=S.people.map((p,i)=>`<div class="person"><span class="ph">💜</span>
+    <div><div class="pn">${esc(p.name)}</div><div class="pa">${esc(p.rel)}${p.age?' · '+esc(p.age)+' years old':''}</div></div>
+    <button class="px" data-i="${i}">✕</button></div>`).join('')+
+    `<button class="addrow" id="addPerson">+ Add Person</button>`;
+  document.querySelectorAll('#peopleCard .px').forEach(b=>b.onclick=()=>{S.people.splice(+b.dataset.i,1);save();renderProfile()});
+  $('#addPerson').onclick=()=>ask('Add person',[{ph:'Name'},{ph:'Relation (son, partner…)'},{ph:'Age (optional)'}],
+    v=>{if(v[0]){S.people.push({name:v[0],rel:v[1]||'loved one',age:v[2]});save();renderProfile()}});
+  renderGoals();
+  renderTags('#lifeTags','lifestyle','e.g. morning swims, sailing');
+  renderTags('#neverTags','never','e.g. flying, crowds')}
+function renderGoals(){const w=$('#goalsCard');if(!w)return;
+  const g=S.goals||[];
+  const cats=[...new Set(g.map(x=>x.cat||'Goals'))];
+  let html=`<div style="font-size:12px;color:var(--ink-dim);margin:0 0 2px;line-height:1.45">${g.length} future${g.length===1?'':'s'} on your horizon — each one narrated as already yours ♥</div>`;
+  if(!g.length)html+=`<div style="color:var(--ink-faint);font-style:italic;padding:8px 0 12px">No goals yet — tap below to add your vision.</div>`;
+  cats.forEach(c=>{const items=g.map((x,i)=>({x,i})).filter(o=>(o.x.cat||'Goals')===c);
+    if(!items.length)return;
+    html+=`<div style="display:flex;align-items:center;gap:9px;margin:20px 0 6px">
+      <span style="font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);white-space:nowrap">${esc(c)}</span>
+      <span style="flex:1;height:1px;background:var(--card-br)"></span>
+      <span style="font-size:10px;color:var(--ink-faint)">${items.length}</span></div>`;
+    items.forEach(o=>{html+=`<div class="goalrow" style="display:flex;gap:11px;align-items:flex-start;padding:8px 2px">
+      <span style="color:var(--accent);flex:0 0 auto;margin-top:2px;font-size:12px">✦</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:14px;line-height:1.42">${esc(o.x.t||o.x)}</div>
+        ${o.x.d?`<div style="opacity:.5;font-size:11px;margin-top:3px">by ${esc(o.x.d)}</div>`:''}
+      </div>
+      <button data-i="${o.i}" class="gx" style="flex:0 0 auto;background:none;border:none;color:var(--ink-faint);cursor:pointer;font-size:15px;padding:2px 4px;line-height:1;opacity:.7">✕</button></div>`});});
+  html+=`<button class="addrow" id="editGoals" style="margin-top:18px">＋ Add or edit my vision</button>`;
+  w.innerHTML=html;
+  w.querySelectorAll('.gx').forEach(b=>b.onclick=()=>{S.goals.splice(+b.dataset.i,1);save();renderGoals()});
+  $('#editGoals').onclick=openGoalsEditor;
+}
+function goalsToText(){return (S.goals||[]).map(g=>'* '+(g.t||g)+(g.d?' ('+g.d+')':'')).join('\n')}
+function parseGoals(raw){const out=[];let cat='Goals';
+  (raw||'').split(/\r?\n/).forEach(line=>{let ln=line.trim();if(!ln)return;
+    const h=ln.match(/^\d+[\.\)]\s*(.+)$/);
+    if(h&&/goals|financial|career|business|adventure|development/i.test(h[1])){cat=h[1].replace(/goals?/ig,'').replace(/[^A-Za-z ]/g,'').trim()||'Goals';return;}
+    if(/€\s?\d[\d,\.]*\s*$/.test(ln)&&/:/.test(ln))return; /* skip budget breakdown lines */
+    if(/^target annual net income/i.test(ln))return;
+    let m=ln.replace(/^[\*\-•▪·]\s*/,'').replace(/^(priority[^:]*:|most important:)\s*/i,'');
+    if(m===ln&&!/^[\*\-•▪·]/.test(line)&&!/^(priority|most important)/i.test(ln)){if(!/\([^)]*\d[^)]*\)/.test(ln))return;}
+    let d='';const dm=m.match(/\(([^)]*\d[^)]*)\)\s*$/);if(dm){d=dm[1].replace(/^(from|starting|after|by)\s+/i,'');m=m.replace(/\s*\([^)]*\)\s*$/,'');}
+    const im=m.match(/\b(?:by|from|starting|after|before)\s+([A-Z][a-z]+\.?\s+\d{1,2},?\s*\d{4}|\d{4})/);
+    if(im){if(!d)d=im[1];m=m.slice(0,im.index).trim();}
+    m=m.split(/\.\s+/)[0]; /* keep just the goal, drop trailing explanation */
+    m=m.replace(/[\.:,]\s*$/,'').trim();
+    if(m.length>3&&m.length<170)out.push({t:m,d,cat});});
+  return out;}
+function openGoalsEditor(){
+  modal(`<h3>My vision</h3>
+   <div style="font-size:11.5px;color:var(--ink-dim);margin:-6px 0 8px;line-height:1.4">Paste your goals — one per line, bullets and dates welcome. Section headers like “Adventure Goals” become categories. Stellar turns each into a future it narrates as already yours.</div>
+   <textarea id="goalsText" class="gr-input" style="min-height:200px;font-size:13px"></textarea>
+   <div class="mbtns"><button class="mb-no" id="goalsCancel">Cancel</button><button class="mb-ok" id="goalsSave">Save vision ✦</button></div>`);
+  $('#goalsText').value=goalsToText();
+  $('#goalsCancel').onclick=closeModal;
+  $('#goalsSave').onclick=()=>{const parsed=parseGoals($('#goalsText').value);
+    if(!parsed.length){toast('Add at least one goal, or Cancel');return}
+    S.goals=parsed;save();closeModal();heartBurst(null);toast(parsed.length+' futures saved to your vision ♥');renderGoals()};
+}
+function renderTags(sel,key,ph){const w=$(sel);
+  w.innerHTML=S[key].map((t,i)=>`<div class="chip on">${esc(t)} <span data-i="${i}" style="opacity:.6;margin-left:4px;cursor:pointer">✕</span></div>`).join('')+
+  `<div class="chip ghost">+ Add</div>`;
+  w.querySelectorAll('span[data-i]').forEach(x=>x.onclick=()=>{S[key].splice(+x.dataset.i,1);save();renderProfile()});
+  w.querySelector('.ghost').onclick=()=>ask('Add',[{ph}],v=>{if(v[0]){S[key].push(v[0]);save();renderProfile()}});}
+
+/* ============ onboarding (first launch only) ============ */
+const OB_THEMES=[['wealth','Wealth'],['career','Career'],['love','Love'],['family','Family'],['health','Health'],['freedom','Freedom'],['creativity','Creativity'],['peace','Peace']];
+const OB_STEPS=[
+ {q:'What should the stars call you?',fields:[{k:'name',ph:'Your name'}]},
+ {q:'Where and when in life are you?',fields:[{k:'age',ph:'Age'},{k:'city',ph:'City'}]},
+ {q:'What do you do — or long to do?',fields:[{k:'career',ph:'Your work or calling'}]},
+ {q:'What future are you manifesting?',fields:[{k:'goal',ph:'Describe the life you want…'}],themes:true},
+ {q:'What are the futures on your horizon?',goals:true}
+];
+let obIdx=0;
+function obRender(){
+  const step=OB_STEPS[obIdx];
+  let html='<div class="q">'+step.q+'</div>';
+  (step.fields||[]).forEach(f=>{html+='<input id="ob_'+f.k+'" placeholder="'+f.ph+'" value="'+esc(S.profile[f.k]||'')+'">';});
+  if(step.themes)html+='<div class="tagwrap" id="obThemes" style="margin:4px 0 2px"></div>';
+  if(step.goals)html+='<div style="font-size:12px;color:var(--ink-dim);margin:-6px 0 8px;line-height:1.45">One dream per line — big or small, add dates if you like. Stellar narrates each as a future already yours. You can always add more later.</div>'
+   +'<textarea id="ob_goals" class="gr-input" style="min-height:150px;font-size:13.5px" placeholder="Live by the sea (2027)\nRun my own company\nTake my family to Japan\nRun a marathon"></textarea>';
+  html+='<button class="obnext" id="obNext">'+(obIdx<OB_STEPS.length-1?'Continue ✦':'Enter your future 🚀')+'</button>';
+  $('#obStep').innerHTML=html;{const _o=$('#obStep');_o.style.animation='none';_o.offsetHeight;_o.style.animation='';}
+  if(step.themes){const w=$('#obThemes');OB_THEMES.forEach(([k,l])=>{const c=document.createElement('div');
+    c.className='chip'+(S.themes.includes(k)?' on':'');c.textContent=l;
+    c.onclick=()=>{S.themes.includes(k)?S.themes=S.themes.filter(t=>t!==k):S.themes.push(k);c.classList.toggle('on');};
+    w.appendChild(c);});}
+  const dots=$('#obDots');if(dots)dots.innerHTML=OB_STEPS.map((_,i)=>'<i class="'+(i===obIdx?'on':'')+'"></i>').join('');
+  const first=$('#obStep input, #obStep textarea');if(first)setTimeout(()=>first.focus(),60);
+  $('#obNext').onclick=obAdvance;
+}
+function obAdvance(){
+  const step=OB_STEPS[obIdx];
+  (step.fields||[]).forEach(f=>{const el=$('#ob_'+f.k);if(el)S.profile[f.k]=el.value.trim();});
+  if(step.goals){const el=$('#ob_goals');if(el&&el.value.trim()){const parsed=parseGoals(el.value);if(parsed.length)S.goals=parsed;}
+    if(S.profile.goal&&!(S.goals||[]).some(g=>(g.t||g)===S.profile.goal))S.goals=[{t:S.profile.goal,d:'',cat:'Vision'},...(S.goals||[])];}
+  if(obIdx===0&&!S.profile.name){toast('A name lets Stellar speak to you ♥');return;}
+  save();
+  if(obIdx<OB_STEPS.length-1){obIdx++;obRender();return;}
+  finishOnboarding();
+}
+function finishOnboarding(){
+  if(!S.themes.length)S.themes=['wealth','career'];
+  S.onboarded=true;save();
+  $('#onboard').classList.remove('open');
+  $('#launchfx').classList.add('open');
+  setTimeout(()=>{$('#launchfx').classList.remove('open');dailyDrop();show('home');},1650);
+}
+function startOnboarding(){obIdx=0;$('#onboard').classList.add('open');obRender();}
+
+
+/* ============ premium paywall ============ */
+function openPaywall(reason){const pw=$('#paywall');if(!pw)return;
+  const sub=$('#pwSub');if(sub)sub.textContent=reason==='voice'
+    ?'Your premium narrator has used its voice for now. Go Premium to keep the human voice flowing — or keep listening with the gentle built-in voice.'
+    :'Keep your future unfolding every day — in a voice that moves you, with photography made for each story.';
+  pw.classList.add('open');buzz(10);}
+function closePaywall(){$('#paywall').classList.remove('open')}
+let pwPlan='year';
+function pwSelect(p){pwPlan=p;document.querySelectorAll('#pwPlans .pw-plan').forEach(el=>el.classList.toggle('sel',el.dataset.p===p));}
+$('#pwClose').onclick=closePaywall;
+$('#paywall').onclick=e=>{if(e.target.id==='paywall')closePaywall()};
+document.querySelectorAll('#pwPlans .pw-plan').forEach(el=>el.onclick=()=>pwSelect(el.dataset.p));
+$('#pwCta').onclick=()=>{buzz(14);toast('✦ Premium is coming very soon — thank you for believing ♥');closePaywall()};
+if($('#goPremium'))$('#goPremium').onclick=()=>openPaywall();
+/* ============ boot ============ */
+initIcons();
+(function boot(){
+  try{
+    if(S.onboarded){dailyDrop();show('home');}
+    else{startOnboarding();}
+  }catch(err){
+    console.error('Stellar boot error:',err);
+    try{show('home');}catch(e){}
+  }
+  setTimeout(function(){var sp=$('#splash');if(sp){sp.classList.add('hide');setTimeout(function(){sp.remove&&sp.remove()},900)}},1300);
+})();
+</script>
+</body>
+</html>
