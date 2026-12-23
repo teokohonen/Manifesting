@@ -1423,7 +1423,8 @@ function runCapSpeech(sn,tok,off){off=off||0;stopCap();const t0=_now();const spa
     capRAF=requestAnimationFrame(loop);})();}
 let curAudio=null;
 function stopSpeech(){P.token++;clearTimeout(P.pauseTimer);speechSynthesis.cancel();
-  if(curAudio){curAudio.onended=curAudio.ontimeupdate=curAudio.onerror=null;curAudio.pause();curAudio=null}
+  if(curSrc){try{curSrc.onended=null;curSrc.stop(0)}catch(e){}curSrc=null}
+  if(curAudio){try{curAudio.onended=curAudio.ontimeupdate=curAudio.onerror=null;curAudio.pause()}catch(e){}curAudio=null}
   narStatus('');duck(false);stopCap()}
 function narStatus(msg){const el=$('#narStatus');if(el){el.textContent=msg;el.style.display=msg?'block':'none'}}
 function finishStory(){P.playing=false;P.done=true;P.curChar=P.total;stopCap();chime('end');duck(false);
@@ -1452,19 +1453,33 @@ async function speakSent(i,fromChar,tok){
     if(src){playClip(src,sn,off,i,tok);return}
     TTS.fails++;if(TTS.fails>2){TTS.ok=false;toast('☁ Cloud narrator unreachable — using your device voice for now')}}
   speakLocal(sn,off,i,tok)}
+let curSrc=null;
+/* play the narrator through WebAudio (same reliable path as the ambient sound) — fixes missing voice on mobile */
 function playClip(src,sn,off,i,tok){
-  const a=new Audio(src);curAudio=a;const j=h32(sn.text);
-  a.volume=S.voice.vol;
-  a.playbackRate=S.voice.rate*(.94+(j%13)/100); /* every line breathes at its own pace */
-  const al=TTS.align&&TTS.align.get(src);if(al)al._last=0;
-  if(off>0)a.onloadedmetadata=()=>{
-    if(al&&al.n)a.currentTime=al.starts[Math.max(0,Math.min(al.n-1,off+al.prefix))]||0;
-    else if(a.duration&&isFinite(a.duration))a.currentTime=a.duration*off/sn.text.length};
-  a.onended=()=>{if(tok!==P.token)return;stopCap();P.curChar=sn.start+sn.text.length;capAt(P.curChar);
-    P.pauseTimer=setTimeout(()=>speakSent(i+1,P.sent[i+1]?P.sent[i+1].start:P.total,tok),P0()*1000*(.7+(j%60)/100))};
-  a.onerror=()=>{if(tok!==P.token)return;stopCap();speakLocal(sn,off,i,tok)};
-  runCapAudio(a,sn,tok,al);
-  a.play().catch(()=>{if(tok===P.token)speakLocal(sn,off,i,tok)})}
+  const j=h32(sn.text);const al=TTS.align&&TTS.align.get(src);if(al)al._last=0;
+  const ctx=AMB.ctx||(AMB.ctx=new(window.AudioContext||window.webkitAudioContext)());if(ctx.resume)ctx.resume();
+  fetch(src).then(r=>r.arrayBuffer()).then(buf=>new Promise((res,rej)=>{try{const p=ctx.decodeAudioData(buf,res,rej);if(p&&p.then)p.then(res,rej);}catch(e){rej(e)}}))
+   .then(audio=>{
+     if(tok!==P.token)return;
+     stopCap();
+     const node=ctx.createBufferSource();node.buffer=audio;
+     const g=ctx.createGain();g.gain.value=(S.voice.vol==null?1:S.voice.vol);node.connect(g);g.connect(ctx.destination);
+     try{node.playbackRate.value=(S.voice.rate||1);}catch(e){}
+     curSrc=node;duck(true);
+     const dur=audio.duration||(sn.text.length/12);
+     const startOff=off>0?(al&&al.n?(al.starts[Math.min(al.n-1,off+al.prefix)]||0):dur*off/sn.text.length):0;
+     const t0=ctx.currentTime;
+     (function loop(){if(tok!==P.token)return;
+       const el=(ctx.currentTime-t0)+startOff;let ci;
+       if(al&&al.n){let k=al._last||0;while(k<al.n-1&&al.starts[k+1]<=el)k++;while(k>0&&al.starts[k]>el)k--;al._last=k;ci=Math.max(0,k-al.prefix);}
+       else ci=dur>0?Math.floor(el/dur*sn.text.length):0;
+       P.curChar=sn.start+Math.min(sn.text.length-1,ci);capAt(P.curChar);
+       capRAF=requestAnimationFrame(loop);})();
+     node.onended=()=>{if(tok!==P.token)return;stopCap();P.curChar=sn.start+sn.text.length;capAt(P.curChar);
+       P.pauseTimer=setTimeout(()=>speakSent(i+1,P.sent[i+1]?P.sent[i+1].start:P.total,tok),P0()*1000*(.7+(j%60)/100));};
+     try{node.start(0,startOff);}catch(e){try{node.start(0);}catch(e2){}}
+   })
+   .catch(()=>{if(tok===P.token){stopCap();speakLocal(sn,off,i,tok);}});}
 function speakSilent(sn,off,i,tok){ /* read-only: no voice, words light up at a calm reading pace */
   runCapSpeech(sn,tok,off);
   const span=Math.max(1,sn.text.length-off);const ms=Math.max(1400,(span/Math.max(6,cps()*0.78))*1000);
@@ -1768,11 +1783,16 @@ if($('#goPremium'))$('#goPremium').onclick=()=>openPaywall();
 initIcons();
 /* mobile browsers block audio until a user gesture — unlock all audio on the first tap */
 let _audioUnlocked=false;
+const SILENT_WAV='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+let narAudio=null;
+function getNar(){if(!narAudio){narAudio=new Audio();narAudio.preload='auto';narAudio.setAttribute('playsinline','');}return narAudio;}
 function unlockAudio(){if(_audioUnlocked)return;_audioUnlocked=true;
+  /* WebAudio (ambient/chime) */
   try{if(!AMB.ctx)AMB.ctx=new(window.AudioContext||window.webkitAudioContext)();if(AMB.ctx.resume)AMB.ctx.resume();
     const b=AMB.ctx.createBuffer(1,1,22050),sb=AMB.ctx.createBufferSource();sb.buffer=b;sb.connect(AMB.ctx.destination);sb.start(0);}catch(e){}
-  try{const a=new Audio();a.muted=true;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}
-  try{if('speechSynthesis'in window){speechSynthesis.resume();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);speechSynthesis.cancel();}}catch(e){}}
+  /* unlock the ONE narration element by playing a real, silent clip inside the gesture */
+  try{const a=getNar();a.src=SILENT_WAV;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}
+  try{if('speechSynthesis'in window)speechSynthesis.resume();}catch(e){}}
 ['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
 (function boot(){
   try{
