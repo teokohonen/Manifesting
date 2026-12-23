@@ -1377,7 +1377,7 @@ function updateSegs(){const seg=P.total/5;
   document.querySelectorAll('#segBar .seg i').forEach((el,i)=>{
     el.style.width=Math.max(0,Math.min(100,(P.curChar-i*seg)/seg*100))+'%'});
   setView(Math.min(4,Math.floor(P.curChar/P.total*5)))}
-function openPlayer(st){P.story=st;st.fresh=false;save();
+function openPlayer(st){unlockAudio();P.story=st;st.fresh=false;save();
   P.fbShown=false;
   P.text=st.text;P.total=st.text.length;
   P.seed=h32((st.title||'')+'|'+st.text.slice(0,40)); /* shuffles the tone palette per story */
@@ -1491,7 +1491,7 @@ function playFrom(char){if(!('speechSynthesis'in window)){toast('Voice not suppo
     const el2=Math.min(P.dur,charToTime(P.curChar));
     $('#pFill').style.width=(el2/P.dur*100)+'%';updateSegs();
     $('#tElapsed').textContent=fmt(el2);$('#tRemain').textContent='-'+fmt(Math.max(0,P.dur-el2))},250)}
-$('#bigplay').onclick=()=>{buzz(8);
+$('#bigplay').onclick=()=>{buzz(8);unlockAudio();if(AMB.ctx&&AMB.ctx.resume)AMB.ctx.resume();
   if(P.playing){stopSpeech();P.playing=false;setPlay(false)}
   else playFrom(P.done?0:P.curChar)};
 $('#pRew').onclick=()=>seek(-15);$('#pFwd').onclick=()=>seek(15);
@@ -1766,6 +1766,14 @@ $('#pwCta').onclick=()=>{buzz(14);toast('✦ Premium is coming very soon — tha
 if($('#goPremium'))$('#goPremium').onclick=()=>openPaywall();
 /* ============ boot ============ */
 initIcons();
+/* mobile browsers block audio until a user gesture — unlock all audio on the first tap */
+let _audioUnlocked=false;
+function unlockAudio(){if(_audioUnlocked)return;_audioUnlocked=true;
+  try{if(!AMB.ctx)AMB.ctx=new(window.AudioContext||window.webkitAudioContext)();if(AMB.ctx.resume)AMB.ctx.resume();
+    const b=AMB.ctx.createBuffer(1,1,22050),sb=AMB.ctx.createBufferSource();sb.buffer=b;sb.connect(AMB.ctx.destination);sb.start(0);}catch(e){}
+  try{const a=new Audio();a.muted=true;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}
+  try{if('speechSynthesis'in window){speechSynthesis.resume();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);speechSynthesis.cancel();}}catch(e){}}
+['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
 (function boot(){
   try{
     if(S.onboarded){dailyDrop();show('home');}
