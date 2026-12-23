@@ -523,7 +523,7 @@ if(S.voice.v<4){S.voice.el11model='eleven_multilingual_v2';S.voice.pause=Math.mi
 /* learned story preferences (fed by post-story feedback) */
 S.pref=Object.assign({len:1,boost:{},fb:[],novelty:.65,sparkYes:[],sparkNo:[]},S.pref||{});
 /* the user's real vision — pre-loaded once, editable in Profile → My vision */
-const SEED_GOALS=[]; /* shared build: no personal data — each user adds their own vision */
+const SEED_GOALS=[]; /* shared build: no personal data */
 if(!Array.isArray(S.goals))S.goals=S.onboarded?SEED_GOALS.map(g=>({t:g.t,d:g.d,cat:g.cat})):[];
 const save=()=>STORE.set('stellar',JSON.stringify(S));
 
@@ -1028,6 +1028,7 @@ const PERSONAS=[
   style:'a deep, warm, soulful voice full of gentle gravitas, like a wise old friend speaking just to you'},
  {id:'titan',name:'Titan',gender:'M',icon:'▲',tag:'Bold · powerful',ai:'echo',el:'nPczCjzI2devNBz1zQrb',rate:1.0,pitch:.95,pause:.7,amb:'Starlight',
   style:'a bold, powerful, motivating voice, warm but commanding, like a champion in your corner'},
+ {id:'read',name:'Read only',gender:'R',icon:'📖',tag:'Silent · just the words',rate:1,pitch:1,pause:.6,amb:'Off',silent:true},
  {id:'orbit',name:'ORBIT-7',gender:'R',icon:'🤖',tag:'Ship computer', rate:1.05,pitch:.6, pause:.15,amb:'Off',robot:true}];
 const FEM_RE=/female|samantha|aria|jenny|zira|susan|hazel|sonia|libby|serena|michelle|catherine|karen|moira|tessa|victoria|zoe|emma|ava|allison|kate|natasha|salli|joanna|kendra|kimberly|clara|amber/i;
 const MAL_RE=/\bmale\b|david|mark|\bguy\b|ryan|george|daniel|\balex\b|thomas|fred|oliver|liam|matthew|brandon|christopher|eric|jacob|james|brian|kevin|arthur|william/i;
@@ -1142,13 +1143,19 @@ function ttsFetch(text,pos,idx){
             :st2===422||st2===400?'ElevenLabs couldn’t use that voice/model — check 🎙 settings'
             :'ElevenLabs unreachable — using the free voice for now');}
         return null;});
-  }else{clearTimeout(to);p=Promise.resolve(null);}
+  }else{
+    const url='https://text.pollinations.ai/'+encodeURIComponent(text)+'?model=openai-audio&voice='+aiVoiceOf();
+    p=fetch(url,{signal:ctl.signal}).then(r=>{clearTimeout(to);
+      if(!r.ok)throw 0;const ct=r.headers.get('content-type')||'';if(!/audio|octet/i.test(ct))throw 0;return r.blob()})
+     .then(cacheBlob(key)).catch(()=>{clearTimeout(to);TTS.pending.delete(key);return null});
+  }
   TTS.pending.set(key,p);return p}
 /* one-off spoken line (affirmations, previews) with graceful fallback */
 let soloAudio=null;
 async function speakText(t){
   speechSynthesis.cancel();if(soloAudio){soloAudio.pause();soloAudio=null}
-  if(!personaOf().robot&&TTS.ok&&useEl()){const u=await ttsFetch(t);
+  if(personaOf().silent)return;
+  if(!personaOf().robot&&TTS.ok){const u=await ttsFetch(t);
     if(u){soloAudio=new Audio(u);soloAudio.volume=S.voice.vol;soloAudio.playbackRate=S.voice.rate;soloAudio.play().catch(()=>{});return}}
   const u2=new SpeechSynthesisUtterance(t);const v=getVoice();if(v)u2.voice=v;
   u2.rate=Math.min(1,S.voice.rate*.9);u2.pitch=S.voice.pitch;u2.volume=S.voice.vol;speechSynthesis.speak(u2)}
@@ -1171,7 +1178,11 @@ function syncVoiceUI(){$('#vRate').value=S.voice.rate;$('#vPitch').value=S.voice
   if($('#vEl11Model'))$('#vEl11Model').value=S.voice.el11model||'eleven_multilingual_v2';
   if($('#vUnsplashKey'))$('#vUnsplashKey').value=S.unsplashKey||'';
   if($('#vCustomEl')){$('#vCustomEl').value=(S.voice.customEl&&S.voice.customEl[personaOf().id])||'';const cn=$('#vCustomName');if(cn)cn.textContent=personaOf().name;}
-  const es=$('#vEngineStatus');if(es){es.innerHTML=useEl()?('✓ Narrating with ElevenLabs · <b>'+(personaOf().name)+'</b> — smooth human voice'):(personaOf().robot?'ORBIT-7 uses your device voice by design.':'Using the free built-in voice. Add a key above for a smooth, human narrator ♥');es.style.color=useEl()?'var(--accent)':'var(--ink-dim)';}
+  const es=$('#vEngineStatus');if(es){es.innerHTML=useEl()?('✓ Narrating with ElevenLabs · <b>'+(personaOf().name)+'</b> — smooth human voice')
+    :personaOf().silent?'📖 Read-only — no voice; the words light up as you read.'
+    :personaOf().robot?'ORBIT-7 uses your device voice by design.'
+    :'✦ Free natural cloud voice — add an ElevenLabs key for the most human narration.';
+    es.style.color=(useEl()||!personaOf().robot&&!personaOf().silent)?'var(--accent)':'var(--ink-dim)';}
   const pw=$('#vPersonas');pw.innerHTML='';
   PERSONAS.forEach(p=>{const el=document.createElement('div');
     el.className='persona'+(S.voice.persona===p.id?' on':'');
@@ -1429,7 +1440,8 @@ async function speakSent(i,fromChar,tok){
   const sn=P.sent[i];const off=Math.max(0,fromChar-sn.start);
   capAt(Math.max(fromChar,sn.start));
   const posOf=n=>n===0?'open':n>=P.sent.length-1?'close':'mid';
-  if(!personaOf().robot&&TTS.ok&&useEl()){
+  if(personaOf().silent){speakSilent(sn,off,i,tok);return;}
+  if(!personaOf().robot&&TTS.ok){
     /* keep the next lines warming up while this one plays (with their own tone index) */
     for(let k=1;k<=2;k++)if(P.sent[i+k])ttsFetch(P.sent[i+k].text,posOf(i+k),i+k);
     if(!TTS.cache.has(ttsKey(sn.text.trim())+'|'+posOf(i)+'|'+i)){const p=personaOf();
@@ -1453,6 +1465,11 @@ function playClip(src,sn,off,i,tok){
   a.onerror=()=>{if(tok!==P.token)return;stopCap();speakLocal(sn,off,i,tok)};
   runCapAudio(a,sn,tok,al);
   a.play().catch(()=>{if(tok===P.token)speakLocal(sn,off,i,tok)})}
+function speakSilent(sn,off,i,tok){ /* read-only: no voice, words light up at a calm reading pace */
+  runCapSpeech(sn,tok,off);
+  const span=Math.max(1,sn.text.length-off);const ms=Math.max(1400,(span/Math.max(6,cps()*0.78))*1000);
+  P.pauseTimer=setTimeout(()=>{if(tok!==P.token)return;stopCap();P.curChar=sn.start+sn.text.length;capAt(P.curChar);
+    P.pauseTimer=setTimeout(()=>speakSent(i+1,P.sent[i+1]?P.sent[i+1].start:P.total,tok),400);},ms);}
 function speakLocal(sn,off,i,tok){
   const u=new SpeechSynthesisUtterance(sn.text.slice(off));
   const v=getVoice();if(v)u.voice=v;const j=h32(sn.text);
