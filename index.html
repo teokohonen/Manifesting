@@ -303,7 +303,7 @@ h1.wordmark{font-family:var(--serif);font-style:italic;font-weight:400;font-size
       <div class="lbl">New stories, written with love, in</div>
       <div class="count" id="countdown">00:00:00</div>
     </div>
-    <div style="text-align:center;font-size:10px;letter-spacing:2px;color:var(--ink-faint);margin:22px 0 6px">STELLAR · v1.7</div>
+    <div style="text-align:center;font-size:10px;letter-spacing:2px;color:var(--ink-faint);margin:22px 0 6px">STELLAR · v1.8</div>
   </div>
 
   <!-- AFFIRMATIONS -->
@@ -391,7 +391,7 @@ h1.wordmark{font-family:var(--serif);font-style:italic;font-weight:400;font-size
     <div style="font-size:10.5px;color:var(--ink-dim);margin:-6px 0 12px;line-height:1.4">♥ Luna, Nova, Orion &amp; Atlas narrate with real, human cloud voices (internet needed). If the cloud is out of reach, Stellar softly falls back to your device’s best voice below.</div>
     <div class="vrow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="vl">✦ ElevenLabs voice key <small style="opacity:.6;font-weight:400">— most human · stored only on this device</small></span><input id="vEl11Key" type="password" autocomplete="off" placeholder="paste your xi-api-key…" style="width:100%;background:var(--card);border:1px solid var(--card-br);border-radius:12px;color:var(--ink);padding:11px 12px;font-size:13px;outline:none"></div>
     <div id="vEngineStatus" style="font-size:11px;margin:2px 0 6px;line-height:1.4"></div>
-    <div style="font-size:10.5px;color:var(--ink-dim);margin:-2px 0 10px;line-height:1.4">Free key at elevenlabs.io → your profile → API Keys. Leave blank to keep the free built-in voice. <b style="color:var(--accent)">· v1.7</b></div>
+    <div style="font-size:10.5px;color:var(--ink-dim);margin:-2px 0 10px;line-height:1.4">Free key at elevenlabs.io → your profile → API Keys. Leave blank to keep the free built-in voice. <b style="color:var(--accent)">· v1.8</b></div>
     <h3 style="margin-top:16px">Photography</h3>
     <div class="vrow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="vl">✦ Unsplash access key <small style="opacity:.6;font-weight:400">— real photos matched to each story</small></span><input id="vUnsplashKey" type="password" autocomplete="off" placeholder="paste your Unsplash access key…" style="width:100%;background:var(--card);border:1px solid var(--card-br);border-radius:12px;color:var(--ink);padding:11px 12px;font-size:13px;outline:none"></div>
     <div style="font-size:10.5px;color:var(--ink-dim);margin:2px 0 10px;line-height:1.4">Free key at unsplash.com/developers. Without it, Stellar still shows beautiful Unsplash photography.</div>
@@ -1105,7 +1105,7 @@ function ttsFetch(text,pos,idx){
   if(TTS.cache.has(key))return Promise.resolve(TTS.cache.get(key));
   if(TTS.pending.has(key))return TTS.pending.get(key);
   const el=useEl();
-  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),el?20000:6000);
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),el?20000:4000);
   let p;
   if(el){
     const vid=el11VoiceOf(),chosen=S.voice.el11model||'eleven_multilingual_v2';
@@ -1794,7 +1794,7 @@ function unlockAudio(){if(_audioUnlocked)return;_audioUnlocked=true;
     const b=AMB.ctx.createBuffer(1,1,22050),sb=AMB.ctx.createBufferSource();sb.buffer=b;sb.connect(AMB.ctx.destination);sb.start(0);}catch(e){}
   /* unlock the ONE narration element by playing a real, silent clip inside the gesture */
   try{const a=getNar();a.src=SILENT_WAV;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}
-  try{if('speechSynthesis'in window){speechSynthesis.cancel();const uu=new SpeechSynthesisUtterance('\u00a0');uu.volume=0;speechSynthesis.speak(uu);}}catch(e){}}
+  try{if('speechSynthesis'in window){const uu=new SpeechSynthesisUtterance('.');uu.volume=.05;uu.rate=3;speechSynthesis.speak(uu);}}catch(e){}}
 ['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
 (function boot(){
   try{
